@@ -1,0 +1,664 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meditation · Übungsplaner</title>
+<meta name="claude:search" content="Interaktiver Meditations-Übungsplaner mit Karten für 34 Techniken von Atemübungen über Body Scan und Metta bis Zazen und Vipassana. Filter nach Stufe (Einsteiger bis Profis), geführt oder ungeführt, Klang und Haltung. Eigene Session in Phasen planen oder Vorlage laden, mit Timer, Klangschale und Naturklängen starten; Atem-Trainer, Praxis-Tagebuch mit Serie und 8-Wochen-Lernpfad.">
+<style>
+:root{color-scheme:light;--ht:#2B2D3A;--papier:#FAFAF8;--text:#2B2D3A;--grau:#6B7078;--linie:#D9DCD6;--e:#B8DDB0;--ed:#3E7A3A;--sich:#C23A22;--fakt:#EEF0F1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--papier);color:var(--text);font-family:"Fira Sans","Segoe UI",Arial,sans-serif;font-size:15px}
+header{background:var(--e);color:var(--ht);padding:12px 20px 0;transition:background .2s}
+header .k{font-size:11px;letter-spacing:.18em;text-transform:uppercase}
+header .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+header h1{margin:2px 0 8px;font-size:22px}
+.etappen{display:flex;gap:6px;flex-wrap:wrap}
+.etappen button{border:1px solid var(--text);background:#fff;border-radius:6px 6px 0 0;border-bottom:0;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer;color:var(--text)}
+.etappen button.on{background:var(--papier);font-weight:600}
+.etappen button i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;border:1px solid #2B2D3A88}
+.infob{border:1px solid var(--text);background:#fff;border-radius:20px;padding:5px 12px;font:inherit;font-size:13px;cursor:pointer;color:var(--text)}
+.wrap{max-width:1400px;margin:0 auto;padding:14px 20px}
+.steck{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;background:var(--fakt);border-radius:8px;padding:10px 12px;font-size:13px;margin-bottom:12px}
+.steck b{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--grau);font-weight:600}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:18px}
+@media(max-width:900px){main{grid-template-columns:1fr}}
+.panel{background:#fff;border:1px solid var(--linie);border-radius:8px;padding:12px;margin-bottom:12px}
+.flab{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--grau);margin:6px 0 4px}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.chip{font-size:12.5px;padding:4px 10px;border-radius:20px;border:1px solid var(--linie);background:#fff;cursor:pointer;user-select:none}
+.chip.on{background:var(--text);color:#fff;border-color:var(--text)}
+.fz{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 14px}
+@media(max-width:1100px){.fz{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.fz{grid-template-columns:1fr}}
+.srow{display:flex;gap:8px;margin-bottom:8px}
+.srow input[type=search]{flex:1;min-width:0;font:inherit;padding:7px 10px;border:1px solid var(--linie);border-radius:6px}
+button,select{font:inherit;font-size:13px}
+button{cursor:pointer;border-radius:6px;border:1px solid var(--text);background:#fff;padding:6px 10px;color:var(--text)}
+button.p{background:var(--text);color:#fff}
+.alle{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:0 0 8px;font-size:13px}
+.sw{display:inline-flex;align-items:center;gap:8px;cursor:pointer;user-select:none;font-weight:600}
+.sw input{position:absolute;opacity:0;width:0;height:0}
+.sw span.t{width:36px;height:20px;border-radius:10px;background:#C4C8C2;position:relative;transition:background .15s;flex:none}
+.sw span.t::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .15s;box-shadow:0 0 0 .5px #0004}
+.sw input:checked+span.t{background:var(--ed)}
+.sw input:checked+span.t::after{left:18px}
+.stz{display:flex;flex-wrap:wrap;gap:4px 8px}
+.stz label{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:12px;border:1px solid var(--linie);cursor:pointer}
+.stz label.dis{opacity:.5;cursor:default}
+.warn{font-size:12px;color:var(--grau);margin-top:6px}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:10px}
+.c{background:#fff;border:1px solid var(--linie);border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
+.c .h{padding:7px 10px;cursor:grab;user-select:none}
+.c .h small{font-size:10px;letter-spacing:.1em;text-transform:uppercase;display:block}
+.c .h b{display:block;font-size:15px;line-height:1.2;margin-top:2px}
+.c .sk{background:var(--fakt);cursor:pointer;line-height:0}.c .sk svg{width:100%;height:auto}
+.c .m{font-size:12px;color:var(--grau);padding:6px 10px 0;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
+.c .z{font-size:13px;padding:4px 10px 8px;flex:1}
+.c .a{display:flex;gap:6px;padding:0 10px 10px;flex-wrap:wrap}
+.stt{display:inline-flex;gap:3px}.stt b{width:12px;height:12px;border-radius:3px;border:1px solid #2B2D3A66;display:inline-block}
+.stt b.o{opacity:.18}
+.tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:10px;background:var(--fakt);color:var(--text)}
+.ph{margin-top:10px;border-top:2px solid var(--e);padding:6px 6px 8px;border-radius:0 0 6px 6px}
+.ph.ziel{background:var(--fakt);outline:2px dashed var(--ed)}
+.ph h3{margin:0 0 6px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;display:flex;justify-content:space-between}
+.it{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;padding:5px 0;border-bottom:1px solid var(--linie);font-size:14px}
+.it .nm{flex:1 1 120px;min-width:0;font-size:13px;line-height:1.25;cursor:pointer}
+.it input{width:56px;padding:3px 5px;border:1px solid var(--linie);border-radius:6px;font:inherit}
+.it button{padding:2px 7px;font-size:12px}
+.plan{position:sticky;top:10px;align-self:start;max-height:calc(100vh - 20px);max-height:calc(100dvh - 20px);overflow-y:auto}
+@media(max-width:900px){.plan{position:static;max-height:none}}
+.plan input.t,.plan textarea{font:inherit;padding:6px 8px;border:1px solid var(--linie);border-radius:6px;width:100%;margin-bottom:6px}
+.sum{margin-top:10px;font-weight:600}
+dialog{border:1px solid var(--text);border-radius:10px;padding:0;max-width:760px;width:94vw;max-height:92vh;max-height:92dvh}
+dialog::backdrop{background:#0006}
+dialog .hh{padding:10px 56px 10px 16px;position:relative}
+dialog .xz{position:absolute;top:8px;right:10px;width:38px;height:38px;border-radius:50%;border:2px solid currentColor;background:rgba(255,255,255,.6);color:inherit;font:700 24px/1 sans-serif;padding:0;margin:0;cursor:pointer;display:flex;align-items:center;justify-content:center}
+dialog .xz:hover{background:#fff}
+dialog .hh small{font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+dialog .b{padding:12px 16px 16px;overflow:auto;max-height:78vh;max-height:78dvh}
+dialog .b svg{width:100%;height:auto;border-radius:6px;border:1px solid var(--linie)}
+dialog h4{margin:12px 0 2px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--grau)}
+dialog p{margin:2px 0;text-align:justify;hyphens:auto}
+dialog ol,dialog ul{margin:4px 0 4px 20px;padding:0}dialog li{margin:2px 0}
+.sich{border-left:4px solid var(--sich);background:#fff7f5;padding:6px 10px;margin:8px 0;font-size:14px}
+.vb{border-left:4px solid var(--ed);background:var(--fakt);padding:6px 10px;margin:8px 0;font-size:14px}
+.q{font-size:12px;color:var(--grau);border-top:1px solid var(--linie);margin-top:12px;padding-top:6px}
+table.lv{border-collapse:collapse;width:100%;font-size:13px}
+table.lv th,table.lv td{border:1px solid var(--linie);padding:6px 8px;vertical-align:top;text-align:left}
+table.lv th{background:var(--fakt)}
+.badge{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;border:1px solid #2B2D3A88;vertical-align:-1px}
+.lk li{margin:4px 0}
+#tim{max-width:520px}
+#tim .big{font-size:56px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums;margin:6px 0}
+#tim .bar{height:8px;border-radius:4px;background:var(--fakt);overflow:hidden;border:1px solid var(--linie)}#tim .bar i{display:block;height:100%;background:var(--ed);width:0}
+#tim .nx{font-size:13px;color:var(--grau);text-align:center;margin-top:6px}
+#tim .ctl{display:flex;gap:8px;justify-content:center;margin-top:12px}
+.breath{display:block;margin:8px auto;width:120px;height:120px;border-radius:50%;background:var(--e);border:2px solid var(--ed);transform:scale(.6);transition:transform 4s ease-in-out}
+</style></head><body>
+<header><div class="top"><div><div class="k">Meditation · Übungsplaner</div><h1 id="titelEtappe"></h1></div><div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end"><button class="infob" id="tbB" onclick="tagebuch()">📓 Tagebuch</button><button class="infob" onclick="pfad()">🧭 8-Wochen-Pfad</button><button class="infob" id="klangB" onclick="klang()">🎵 Klänge</button><button class="infob" onclick="infoLv()">ⓘ Stufen &amp; Quellen</button></div></div><div class="etappen" id="etappen"></div></header>
+<div class="wrap">
+ <div class="steck" id="steck"></div>
+ <main>
+ <section>
+  <div class="srow"><input type="search" id="q" placeholder="Suchen (Name, Wirkung, Beschreibung)" oninput="chips();liste()"><button onclick="resetF()">Filter zurücksetzen</button></div>
+  <div class="alle"><label class="sw"><input type="checkbox" id="alleSt" onchange="setAlle(this.checked)"><span class="t"></span>Alle Stufen freischalten</label><span class="stz" id="stz"></span></div>
+  <div class="flab">Kategorie</div><div class="filters" id="fkat"></div>
+  <div class="fz"><div><div class="flab">Anleitung</div><div class="filters" id="fart"></div></div><div><div class="flab">Klang</div><div class="filters" id="fkl"></div></div><div><div class="flab">Haltung / Ort</div><div class="filters" id="fhal"></div></div></div>
+  <div class="warn" id="treffer"></div>
+  <div class="list" id="list"></div>
+ </section>
+ <aside class="plan panel">
+  <h3 style="font-size:16px;margin:0 0 6px">Meine Session</h3>
+  <div class="warn" style="margin:0 0 6px">Karte am Kopf in eine Phase ziehen oder über „+ in Phase …“ zuordnen. Reihenfolge mit ▲ ▼ ändern. Mit „▶ Session starten“ läuft ein Timer mit Glocke; danach wird die Session ins Tagebuch eingetragen.</div>
+  <div class="flab" style="margin-top:0">Vorlage laden <span class="warn" id="vmsg" style="text-transform:none;letter-spacing:0"></span></div><div class="filters" id="vorl"></div><div class="warn" style="margin:0 0 8px">Eine Vorlage ersetzt die aktuelle Session.</div>
+  <input class="t" id="titel" placeholder="Titel, z. B. Abendroutine" oninput="S.titel=this.value;save()">
+  <div style="display:flex;gap:6px"><input class="t" id="datum" type="date" style="width:46%" oninput="S.datum=this.value;save()"><input class="t" id="notiz" placeholder="Notiz, z. B. vor dem Schlafen" oninput="S.notiz=this.value;save()"></div>
+  <div id="phasen"></div>
+  <div class="sum" id="sum"></div>
+  <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px"><button class="p" onclick="startT()">▶ Session starten</button><button onclick="drucke()">Übersicht / Drucken</button><button onclick="leeren()">Leeren</button></div>
+ </aside></main>
+</div>
+<dialog id="dlg"></dialog>
+<dialog id="tim"></dialog>
+<script>
+const U_UCLA='https://www.uclahealth.org/uclamindful/guided-meditations';
+const U_PAL='https://palousemindfulness.com/guidedmeditations.html';
+const DATA=[
+{n:'Atemzählen 1 bis 10',kat:'01',art:'u',kl:'0',hal:'03',eb:'01',dauer:'5–15 min',min:10,sk:'count',
+ b:'Klassische Einstiegsübung: Die Aufmerksamkeit ruht beim Atem. Jeder Ausatem wird still gezählt, von 1 bis 10, dann beginnt man wieder bei 1. Wer sich verzählt oder abschweift, startet ohne Ärger neu bei 1.',
+ ab:['Aufrecht und bequem sitzen, Augen schließen oder Blick senken.','Einige Atemzüge natürlich fließen lassen, nichts steuern.','Beim Ausatmen still zählen: „eins“ … bis „zehn“.','Abschweifen bemerken, freundlich zurückkehren, wieder bei 1 beginnen.'],
+ z:'Konzentration sammeln, das Abschweifen bemerken lernen – die Grundfertigkeit fast jeder Meditation.',
+ v:'Nur „ein – aus“ notieren statt zählen; nur bis 4 zählen; Zählen nach einigen Minuten ganz weglassen.',
+ h:'Das Abschweifen ist kein Fehler, sondern der eigentliche Übungsmoment.',
+ L:[[U_UCLA,'UCLA Mindful – „Breathing Meditation“ (5 min, auch auf Deutsch)','geführt, kostenlos']]},
+{n:'Box Breathing (4-4-4-4)',kat:'0',art:'u',kl:'0',hal:'03',eb:'01',dauer:'2–5 min',min:4,sk:'box',
+ b:'Viereckatmung: Einatmen, Halten, Ausatmen, Halten – jeweils vier Zählzeiten. Gleichmäßiger Rhythmus, gut für zwischendurch.',
+ ab:['Langsam ausatmen und die Lunge leeren.','Durch die Nase einatmen und bis 4 zählen.','Atem 4 Zählzeiten halten.','4 Zählzeiten ausatmen.','Wieder 4 Zählzeiten halten.','3–4 Runden wiederholen.'],
+ z:'Schnelle Beruhigung und Fokus in angespannten Momenten.',
+ v:'Zählzeiten anpassen (z. B. 3-3-3-3), wenn 4 zu lang ist.',
+ h:'Bei Schwindel oder Unwohlsein Pausen verkürzen oder normal weiteratmen.',
+ L:[['https://health.clevelandclinic.org/box-breathing-benefits','Cleveland Clinic – Box Breathing (Anleitung, Englisch)','Artikel']]},
+{n:'4-7-8-Atmung',kat:'06',art:'u',kl:'0',hal:'013',eb:'01',dauer:'1–2 min',min:2,sk:'478',
+ b:'Beruhigende Atemtechnik nach Dr. Andrew Weil: 4 Zählzeiten einatmen, 7 halten, 8 ausatmen. Ein Satz besteht aus vier Atemzügen.',
+ ab:['Vollständig durch den Mund ausatmen (hörbares „Whoosh“).','Mund schließen, leise durch die Nase einatmen bis 4.','Atem halten bis 7.','Hörbar durch den Mund ausatmen bis 8.','Insgesamt vier Atemzüge.'],
+ z:'Herunterfahren, z. B. vor dem Einschlafen oder bei Unruhe.',
+ v:'Tempo darf schneller oder langsamer sein – das Verhältnis 4:7:8 bleibt.',
+ h:'Die Zungenspitze liegt laut Anleitung die ganze Zeit am Gaumen hinter den oberen Schneidezähnen.',
+ L:[['https://www.drweil.com/videos-features/videos/breathing-exercises-4-7-8-breath/','Dr. Weil – 4-7-8 Breath (Video und Anleitung, Englisch)','Video']]},
+{n:'Wechselatmung (Nadi Shodhana)',kat:'0',art:'u',kl:'0',hal:'0',eb:'12',dauer:'5 min',min:5,sk:'nose',
+ b:'Yogische Atemübung, bei der abwechselnd durch das linke und rechte Nasenloch geatmet wird. Wirkt eher wach und klärend.',
+ ab:['Aufrecht sitzen, vollständig ausatmen.','Rechtes Nasenloch mit dem Daumen schließen, links einatmen.','Beide schließen, kurz halten.','Rechts öffnen, rechts ausatmen; kurze Pause, rechts einatmen.','Rechts schließen, kurz halten, links ausatmen – das ist ein Zyklus.','Etwa fünf Minuten wiederholen.'],
+ z:'Ausgleich, Wachheit, gesammelte Aufmerksamkeit vor einer Sitzmeditation.',
+ v:'Ohne Halten üben, bis der Ablauf sitzt.',
+ h:'Nicht direkt vor dem Schlafen – kann wach machen. Bei verstopfter Nase auslassen.',
+ L:[['https://health.clevelandclinic.org/alternate-nostril-breathing','Cleveland Clinic – Alternate Nostril Breathing (Englisch)','Artikel']]},
+{n:'Atementspannung (TK-Audios)',kat:'02',art:'g',kl:'12',hal:'01',eb:'0',dauer:'je Audio',min:10,sk:'waves',
+ b:'Geführte Atementspannung auf Deutsch: drei angeleitete Übungen als MP3, teils mit, teils ohne Musik, dazu einführende Texte.',
+ ab:['Ruhigen Ort wählen, Kopfhörer aufsetzen.','Audio starten und der Stimme folgen.','Danach einen Moment nachspüren.'],
+ z:'Leichter Einstieg: Entspannung über den Atem mit deutscher Anleitung.',
+ v:'Version mit Musik für Einsteiger, ohne Musik für mehr Stille.',
+ h:'Nicht beim Autofahren hören.',
+ L:[['https://www.tk.de/techniker/magazin/life-balance/aktiv-entspannen/download-anleitung-entspannung-2006922','Techniker Krankenkasse – Atementspannung (MP3, Deutsch)','geführt, mit/ohne Musik']]},
+{n:'Kurzer Body Scan (3 min)',kat:'12',art:'g',kl:'1',hal:'03',eb:'0',dauer:'3 min',min:3,sk:'scanSit',
+ b:'Mini-Körperreise im Sitzen: In wenigen Minuten wird die Aufmerksamkeit durch den Körper geführt.',
+ ab:['Bequem sitzen, Füße am Boden.','Audio starten.','Körperregionen nacheinander spüren, ohne etwas zu verändern.'],
+ z:'Kurze Unterbrechung im Alltag, Kontakt zum Körper.',
+ v:'Ohne Audio: in Gedanken von Kopf bis Fuß wandern.',
+ h:'',
+ L:[[U_UCLA,'UCLA Mindful – „Short Body Scan“ (3 min, auch auf Deutsch)','geführt, kostenlos']]},
+{n:'Body Scan (MBSR)',kat:'12',art:'g',kl:'12',hal:'1',eb:'01',dauer:'23–32 min',min:25,sk:'scanLie',
+ b:'Kernübung aus dem MBSR-Programm (Mindfulness-Based Stress Reduction): Im Liegen wandert die Aufmerksamkeit langsam durch den ganzen Körper. Es geht ums Wahrnehmen, nicht ums Entspannen-Müssen.',
+ ab:['Auf Matte oder Bett liegen, zudecken.','Audio starten.','Mit der Aufmerksamkeit den Regionen folgen, Empfindungen registrieren.','Einschlafen oder Abschweifen bemerken und zurückkehren.'],
+ z:'Körperwahrnehmung, Stressreduktion, Akzeptanz.',
+ v:'Im Sitzen üben, wenn man im Liegen einschläft.',
+ h:'Bei starkem Unbehagen Augen öffnen, Position wechseln oder pausieren.',
+ L:[['https://www.tk.de/techniker/gesundheit-foerdern/stress-entspannung/aktiv-entspannen/body-scan-download-2007110','TK – Body Scan (MP3, Deutsch, ca. 23 min, auch mit Musik)','geführt'],['https://palousemindfulness.com/meditations/bodyscan.html','Palouse Mindfulness – Body Scan (32 min, Englisch)','geführt, kostenlos']]},
+{n:'Progressive Muskelentspannung',kat:'2',art:'g',kl:'12',hal:'01',eb:'0',dauer:'12–33 min',min:15,sk:'pmr',
+ b:'Entspannungsverfahren nach Jacobson: Muskelgruppen werden nacheinander kurz angespannt und dann bewusst gelöst. Der Kontrast macht Entspannung spürbar.',
+ ab:['Bequem sitzen oder liegen.','Audio starten.','Muskelgruppe einige Sekunden anspannen, dann lösen und nachspüren.','Gruppe für Gruppe durch den Körper.'],
+ z:'Körperliche Anspannung lösen; sehr gut für Einsteiger und Menschen, denen Stillsitzen schwerfällt.',
+ v:'TK bietet vier Versionen: mit Musik lang (32:34) und kurz (17:57), ohne Musik lang (29:38) und kurz (12:32).',
+ h:'Nicht mit voller Kraft anspannen; bei Verletzungen betroffene Muskeln auslassen.',
+ L:[['https://www.tk.de/techniker/gesundheit-foerdern/stress-entspannung/aktiv-entspannen/progressive-muskelentspannung-zum-download-2021142','TK – Progressive Muskelentspannung (4 MP3-Versionen, Deutsch)','geführt, mit/ohne Musik']]},
+{n:'Rosinen-Übung (achtsam essen)',kat:'1',art:'gu',kl:'01',hal:'3',eb:'0',dauer:'5–10 min',min:8,sk:'raisin',
+ b:'Eine einzige Rosine wird mit allen Sinnen erforscht – als hätte man so etwas noch nie gesehen. Klassischer Einstieg im MBSR-Kurs.',
+ ab:['Rosine (oder Nuss, Apfelstück) in die Hand nehmen.','Ansehen, fühlen, riechen, hören (am Ohr drehen).','Langsam in den Mund, erst nicht kauen.','Sehr langsam kauen und schlucken, nachspüren.'],
+ z:'Autopilot unterbrechen, Achtsamkeit im Alltag üben.',
+ v:'Eine Mahlzeit pro Woche achtsam und schweigend essen.',
+ h:'',
+ L:[[U_PAL,'Palouse Mindfulness – „Raisin Meditation“ (Englisch)','geführt, kostenlos']]},
+{n:'Atem, Klang, Körper',kat:'1',art:'g',kl:'1',hal:'0',eb:'01',dauer:'12–19 min',min:12,sk:'sound',
+ b:'Geführte Achtsamkeitsmeditation, die nacheinander Atem, Geräusche und Körperempfindungen als Anker nutzt.',
+ ab:['Aufrecht sitzen.','Audio starten.','Den Anweisungen folgen und zwischen den Ankern wechseln.'],
+ z:'Verschiedene Anker kennenlernen und herausfinden, welcher am besten trägt.',
+ v:'UCLA hat zusätzlich „Complete Meditation Instructions“ (19 min).',
+ h:'',
+ L:[[U_UCLA,'UCLA Mindful – „Breath, Sound, Body Meditation“ (12 min, auch auf Deutsch)','geführt, kostenlos']]},
+{n:'Sitzmeditation (MBSR)',kat:'1',art:'g',kl:'1',hal:'0',eb:'12',dauer:'ca. 30–45 min',min:30,sk:'sit',
+ b:'Längere geführte Sitzmeditation aus dem MBSR-Kurs: Atem, Körper, Klänge, Gedanken und Gefühle werden nacheinander zum Objekt der Achtsamkeit.',
+ ab:['Stabile Sitzhaltung auf Kissen, Bänkchen oder Stuhl.','Audio starten.','Den Phasen der Anleitung folgen.'],
+ z:'Ausdauer im Sitzen, Gedanken als Ereignisse sehen statt als Tatsachen.',
+ v:'Als Teil des kostenlosen 8-Wochen-Kurses von Palouse Mindfulness.',
+ h:'Haltung darf jederzeit achtsam verändert werden.',
+ L:[[U_PAL,'Palouse Mindfulness – „Sitting Meditation“ (Englisch)','geführt, kostenlos'],['https://palousemindfulness.com/MBSR/','Palouse Mindfulness – kompletter 8-Wochen-MBSR-Kurs','kostenlos']]},
+{n:'Berg-Meditation',kat:'17',art:'g',kl:'1',hal:'0',eb:'12',dauer:'ca. 20 min',min:20,sk:'mountain',
+ b:'Visualisierung: Man stellt sich einen Berg vor und „wird“ zum Berg – stabil und ruhig, während Wetter und Jahreszeiten vorüberziehen.',
+ ab:['Würdevoll aufrecht sitzen.','Audio starten.','Bild des Berges entstehen lassen und mit dem eigenen Sitzen verbinden.'],
+ z:'Stabilität und Gelassenheit gegenüber wechselnden Stimmungen.',
+ v:'Wer mit inneren Bildern wenig anfangen kann, bleibt beim Gefühl von Stabilität im Körper.',
+ h:'',
+ L:[[U_PAL,'Palouse Mindfulness – „Mountain Meditation“ (Englisch)','geführt, kostenlos']]},
+{n:'See-Meditation',kat:'17',art:'g',kl:'1',hal:'01',eb:'12',dauer:'ca. 20 min',min:20,sk:'lake',
+ b:'Visualisierung eines Sees: Die Oberfläche bewegt sich mit dem Wind, in der Tiefe bleibt es ruhig.',
+ ab:['Sitzen oder liegen.','Audio starten.','Mit dem Bild des Sees ruhen, Oberfläche und Tiefe spüren.'],
+ z:'Erfahrung: Unruhe an der Oberfläche und Ruhe darunter können gleichzeitig da sein.',
+ v:'Gut als Gegenstück zur Berg-Meditation.',
+ h:'',
+ L:[[U_PAL,'Palouse Mindfulness – „Lake Meditation“ (Englisch)','geführt, kostenlos']]},
+{n:'Gehmeditation',kat:'5',art:'gu',kl:'01',hal:'2',eb:'0123',dauer:'10–30 min',min:15,sk:'walk',
+ b:'Achtsames, langsames Gehen. Die Aufmerksamkeit liegt bei den Füßen, beim Abrollen und beim Kontakt mit dem Boden – oft im Rhythmus des Atems. Zentrale Praxis in der Tradition von Thich Nhat Hanh (Plum Village).',
+ ab:['Strecke von 5–10 Schritten oder einen Weg wählen.','Langsamer als gewohnt gehen.','Heben – Bewegen – Setzen der Füße spüren.','Am Ende der Strecke anhalten, umdrehen, weitergehen.'],
+ z:'Achtsamkeit in Bewegung; hilfreich bei Müdigkeit oder Unruhe im Sitzen.',
+ v:'Schritte mit dem Atem koppeln; draußen in normalem Tempo gehen; zwischen zwei Sitzrunden (in Zen-Klöstern üblich).',
+ h:'Auf sicheren, ebenen Untergrund achten.',
+ L:[['https://web.plumvillage.app/item/walking-meditation-an-introduction-or-1','Plum Village App – „Walking Meditation: An Introduction“ (Video, Englisch)','geführt'],[U_PAL,'Palouse Mindfulness – „Walking Meditation“ (Englisch)','geführt, kostenlos']]},
+{n:'Achtsames Yoga',kat:'52',art:'g',kl:'1',hal:'2',eb:'01',dauer:'ca. 30–45 min',min:30,sk:'yoga',
+ b:'Sanfte Yogaübungen im Liegen und Stehen, bei denen es nicht um Leistung, sondern um das achtsame Spüren von Bewegung und Grenzen geht. Teil des MBSR-Programms.',
+ ab:['Matte auslegen.','Video oder Audio starten.','Bewegungen langsam ausführen, Grenzen respektieren.'],
+ z:'Körperwahrnehmung in Bewegung, Vorbereitung auf das Sitzen.',
+ v:'Zwei Programme: Mindful Yoga 1 (im Liegen) und 2 (im Stehen).',
+ h:'Bei Beschwerden Übungen auslassen oder anpassen; im Zweifel ärztlich abklären.',
+ L:[[U_PAL,'Palouse Mindfulness – „Mindful Yoga 1“ und „2“ (Englisch)','geführt, kostenlos']]},
+{n:'Liebende Güte (Metta)',kat:'3',art:'gu',kl:'01',hal:'0',eb:'012',dauer:'10–20 min',min:15,sk:'heart',
+ b:'Man wünscht sich selbst und anderen still Gutes – in sich erweiternden Kreisen: sich selbst, einem geliebten Menschen, einer neutralen Person, schließlich allen Wesen.',
+ ab:['Bequem sitzen, ein paar Atemzüge ankommen.','Sich selbst wünschen: „Möge ich sicher sein, gesund, glücklich, mit Leichtigkeit leben.“','Die Wünsche einem geliebten Menschen schicken.','Dann einer neutralen Person.','Schließlich der Gemeinschaft und allen Lebewesen.','Nachspüren.'],
+ z:'Wohlwollen, Verbundenheit und Freundlichkeit kultivieren.',
+ v:'Fortgeschritten: auch eine schwierige Person einbeziehen.',
+ h:'Wenn keine warmen Gefühle entstehen, ist das normal – die Absicht zählt.',
+ L:[['https://ggia.berkeley.edu/practice/loving_kindness_meditation','Greater Good in Action (UC Berkeley) – Loving-Kindness Meditation (ca. 15 min)','Anleitung'],[U_UCLA,'UCLA Mindful – „Loving Kindness Meditation“ (9 min, auch auf Deutsch)','geführt, kostenlos']]},
+{n:'Selbstmitgefühls-Pause',kat:'3',art:'u',kl:'0',hal:'03',eb:'01',dauer:'2–5 min',min:5,sk:'handHeart',
+ b:'Kurze Übung nach Kristin Neff für schwierige Momente. Drei Schritte: den Schmerz achtsam bemerken, sich erinnern, dass Leid zum Menschsein gehört, und sich selbst Freundlichkeit schenken.',
+ ab:['Schwierige Situation erinnern und das Gefühl im Körper spüren.','Achtsamkeit: „Das ist ein Moment des Leidens.“','Verbundenheit: „Leid gehört zum Leben, anderen geht es auch so.“','Freundlichkeit: Hand aufs Herz, „Möge ich freundlich zu mir sein.“'],
+ z:'Selbstkritik abmildern, emotionale Erste Hilfe.',
+ v:'Still, laut oder schriftlich in drei kurzen Absätzen.',
+ h:'',
+ L:[['https://self-compassion.org/blog/take-a-self-compassion-break/','self-compassion.org – Take a Self-Compassion Break (Englisch)','Artikel'],['https://self-compassion.org/guided-practices','self-compassion.org – Guided Practices','teils nur für Mitglieder']]},
+{n:'RAIN',kat:'31',art:'g',kl:'1',hal:'0',eb:'12',dauer:'15–20 min',min:15,sk:'rain',
+ b:'Vier Schritte für schwierige Gefühle nach Tara Brach: Recognize (erkennen), Allow (zulassen), Investigate (mit Interesse erkunden), Nurture (mit Selbstmitgefühl nähren).',
+ ab:['R – Erkennen, was gerade da ist.','A – Es da sein lassen, wie es ist.','I – Freundlich erkunden: Wo im Körper? Was braucht es?','N – Sich mit Mitgefühl zuwenden.'],
+ z:'Mit Angst, Ärger oder Scham umgehen, ohne zu verdrängen oder sich zu verlieren.',
+ v:'Kurzform im Alltag in einer Minute.',
+ h:'Bei starken oder traumatischen Erinnerungen mit Fachperson üben.',
+ L:[['https://www.tarabrach.com/RAIN/','Tara Brach – RAIN (Erklärung und geführte Meditationen, Englisch)','spendenbasiert'],[U_PAL,'Palouse Mindfulness – „RAIN Meditation“ (Englisch)','geführt, kostenlos']]},
+{n:'Tonglen (Geben und Nehmen)',kat:'3',art:'u',kl:'0',hal:'0',eb:'23',dauer:'10–20 min',min:15,sk:'tonglen',
+ b:'Tibetisch-buddhistische Mitgefühlspraxis: Mit dem Einatmen nimmt man das Leid anderer auf, mit dem Ausatmen schickt man Erleichterung. Beschrieben u. a. von Pema Chödrön.',
+ ab:['In Offenheit ruhen.','Bild: Schwere und Hitze einatmen, Kühle und Licht ausatmen.','Konkretes Leid einer nahestehenden Person nehmen (oder das eigene, stellvertretend für alle).','Den Kreis auf alle in ähnlicher Lage weiten.'],
+ z:'Mitgefühl vertiefen, Abwehr gegenüber Schmerz lockern.',
+ v:'Spontan im Alltag, wenn man Leid begegnet.',
+ h:'Für Fortgeschrittene; wenn es überwältigt, zu Metta oder Atem zurückkehren.',
+ L:[['https://www.lionsroar.com/how-to-practice-tonglen/','Lion’s Roar – How to Practice Tonglen (Pema Chödrön, Englisch)','Anleitung']]},
+{n:'Mit Schwierigem arbeiten',kat:'13',art:'g',kl:'1',hal:'0',eb:'12',dauer:'7 min +',min:10,sk:'cloud',
+ b:'Geführte Übung, um sich schwierigen Gefühlen und Empfindungen behutsam zuzuwenden, statt sie wegzudrücken.',
+ ab:['Sitzen, ankommen.','Audio starten.','Das Schwierige im Körper lokalisieren und freundlich darin atmen.'],
+ z:'Widerstand reduzieren, Spielraum im Umgang mit Belastendem gewinnen.',
+ v:'Palouse: „Turning Toward“ und „Soften, Soothe, Allow“.',
+ h:'Mit kleinen Schwierigkeiten anfangen.',
+ L:[[U_UCLA,'UCLA Mindful – „Meditation for Working with Difficulties“ (7 min, auch auf Deutsch)','geführt, kostenlos'],[U_PAL,'Palouse Mindfulness – „Turning Toward“, „Soften Soothe Allow“','geführt, kostenlos']]},
+{n:'Notieren (Vipassana-Labeln)',kat:'17',art:'u',kl:'0',hal:'02',eb:'123',dauer:'20–45 min',min:25,sk:'note',
+ b:'Einsichtsmeditation in der Tradition von Mahasi Sayadaw: Erfahrungen werden ganz leise innerlich benannt – „heben, senken“, „denken“, „hören“, „Druck“ –, sobald sie auftauchen.',
+ ab:['Mit dem Atem beginnen: „heben, senken“ oder „ein, aus“.','Was die Aufmerksamkeit wegzieht, kurz benennen.','Etikett leise wie ein Flüstern, nicht laut oder angestrengt.','Zurück zum Atem.'],
+ z:'Klarheit über das Kommen und Gehen von Erfahrungen.',
+ v:'Wenn das Benennen stört oder zu langsam ist, eine Weile ohne Worte beobachten.',
+ h:'',
+ L:[['https://tricycle.org/magazine/meditation-instructions/','Tricycle – Meditation Instructions (Joseph Goldstein, Englisch)','Anleitung']]},
+{n:'Vipassana-Kurs (10 Tage, S. N. Goenka)',kat:'7',art:'g',kl:'01',hal:'0',eb:'23',dauer:'10 Tage',min:60,sk:'retreat',
+ b:'Intensives Schweige-Retreat: zehn volle Tage in edlem Schweigen. Schrittweise: Moral, Atemkonzentration (Anapana), Beobachtung von Körperempfindungen, am Ende liebende Güte.',
+ ab:['Kurs an einem Zentrum suchen und bewerben.','Vor Ort wohnen, Verhaltenskodex und Schweigen einhalten.','Täglich viele Stunden Meditation nach Anleitung.'],
+ z:'Tiefe Praxiserfahrung für Fortgeschrittene.',
+ v:'Danach tägliche Praxis zu Hause.',
+ h:'Laut Veranstalter keine Gebühren, auch nicht für Kost und Logis – finanziert durch Spenden. Mindestalter 19. Sehr fordernd; bei psychischen Erkrankungen vorher mit Fachperson sprechen.',
+ L:[['https://www.vridhamma.org/10-Day-Courses','Vipassana Research Institute – 10-Day Courses','Information']]},
+{n:'Zazen (Shikantaza)',kat:'7',art:'u',kl:'0',hal:'0',eb:'23',dauer:'25–40 min',min:30,sk:'zazen',
+ b:'Zen-Meditation der Sōtō-Schule: „nur sitzen“. Kein Objekt, keine Technik – aufrechte Haltung, ruhiger Atem, Gedanken kommen und gehen lassen.',
+ ab:['Auf Zafu (Kissen) sitzen: Lotus, halber Lotus, Burmesisch, Seiza oder Stuhl.','Wirbelsäule aufrecht, Kinn leicht zurück, Ohren über den Schultern.','Hände im kosmischen Mudra.','Augen halb offen, Blick ca. 45° nach unten.','Natürlich durch die Nase atmen.','Gedanken weder verfolgen noch bekämpfen; immer wieder zur Haltung zurückkehren.'],
+ z:'Offenes, wertfreies Gewahrsein.',
+ v:'Zazen auf dem Stuhl; zwischen zwei Runden Kinhin (Gehmeditation).',
+ h:'Regelmäßigkeit ist wichtiger als Länge.',
+ L:[['https://sotozen.com/eng/practice/zazen/howto','Sōtōshū – How to do Zazen (offizielle Anleitung, Englisch)','Anleitung']]},
+{n:'Stille Meditation mit Glocke',kat:'7',art:'u',kl:'3',hal:'0',eb:'123',dauer:'20–30 min',min:20,sk:'bell',
+ b:'Ungeführte Stille, nur von einer Glocke zu Beginn und Ende gerahmt. Man wählt selbst den Anker (Atem, Körper, offenes Gewahrsein).',
+ ab:['Timer stellen (oder Audio mit Glocken nutzen).','Bei der Glocke beginnen.','In Stille üben.','Mit der Glocke enden, nachspüren.'],
+ z:'Selbstständig üben, ohne Stimme von außen.',
+ v:'Mit dem Session-Timer dieser App üben (Glocke an jedem Übergang).',
+ h:'',
+ L:[[U_PAL,'Palouse Mindfulness – „Silent Meditation“ (mit Glocken, Englisch)','kostenlos'],['https://insighttimer.com/meditation-topics/guided_mindfulness','Insight Timer – freie Bibliothek (App enthält auch einen Meditations-Timer)','kostenlos']]},
+{n:'Kirtan Kriya (Saa Taa Naa Maa)',kat:'4',art:'u',kl:'3',hal:'0',eb:'12',dauer:'12 min',min:12,sk:'mantra',
+ b:'Mantra-Meditation aus dem Kundalini-Yoga mit Klängen und Fingerbewegungen. Wird von der Alzheimer’s Research & Prevention Foundation beschrieben.',
+ ab:['Aufrecht sitzen, Augen schließen.','„Saa Taa Naa Maa“ singen; bei jeder Silbe einen Finger an den Daumen (Zeige-, Mittel-, Ring-, kleiner Finger).','2 min normale Stimme, 2 min flüstern, 4 min still, 2 min flüstern, 2 min normale Stimme.','Tief einatmen, Arme strecken, beim Ausatmen langsam senken.'],
+ z:'Konzentration durch Klang, Bewegung und Atem zugleich.',
+ v:'Mit Audio-Begleitung üben, bis der Ablauf sitzt.',
+ h:'',
+ L:[['https://alzheimersprevention.org/wp-content/uploads/2025/11/Kirtan-Kriya-Instructions.pdf','Alzheimer’s Research & Prevention Foundation – Kirtan Kriya Instructions (PDF, Englisch)','Anleitung']]},
+{n:'Transzendentale Meditation (TM)',kat:'4',art:'g',kl:'3',hal:'0',eb:'123',dauer:'2× täglich, anfangs 10 min',min:20,sk:'tm',
+ b:'Mantra-Meditation, bei der ein persönliches Mantra still wiederholt wird. Das Mantra wird von einer zertifizierten TM-Lehrkraft ausgewählt; gelernt wird in mehreren Sitzungen.',
+ ab:['Kurs bei zertifizierter Lehrkraft (Einzelsitzung, dann drei weitere Termine).','Zweimal täglich bequem sitzen, Augen schließen.','Mantra mühelos innerlich wiederholen.'],
+ z:'Tiefe Ruhe mit wenig Anstrengung.',
+ v:'Ohne Kurs nicht im Original erlernbar.',
+ h:'Kosten vor Anmeldung erfragen – in den Quellen nicht angegeben.',
+ L:[['https://my.clevelandclinic.org/health/treatments/22292-transcendental-meditation','Cleveland Clinic – Transcendental Meditation (Englisch)','Artikel']]},
+{n:'Yoga Nidra (iRest)',kat:'62',art:'g',kl:'1',hal:'1',eb:'012',dauer:'7–36 min',min:20,sk:'nidra',
+ b:'Geführte Tiefenentspannung im Liegen („yogischer Schlaf“). iRest ist eine Form nach Richard Miller: Körper, Atem, Gefühle und Gedanken werden nacheinander wahrgenommen.',
+ ab:['Liegen, zudecken, Augen schließen.','Audio starten.','Der Stimme folgen – einschlafen ist erlaubt.'],
+ z:'Tiefe Erholung, Schlafvorbereitung.',
+ v:'Bei Insight Timer u. a.: Restful Nap (7 min), Deep & Restful Sleep (20 min), Full Practice (36 min).',
+ h:'Ob einzelne Tracks kostenlos sind, auf der jeweiligen Seite prüfen.',
+ L:[['https://insighttimer.com/richardmiller/courses','Insight Timer – Richard Miller (iRest Yoga Nidra, Englisch)','geführt']]},
+{n:'Body Scan zum Einschlafen',kat:'62',art:'g',kl:'1',hal:'1',eb:'0',dauer:'ca. 13 min',min:13,sk:'sleep',
+ b:'Sanfter Body Scan im Bett, der in den Schlaf begleitet.',
+ ab:['Im Bett liegen, Licht aus.','Audio starten.','Aufmerksamkeit der Stimme folgen lassen.'],
+ z:'Einschlafen erleichtern, Grübeln unterbrechen.',
+ v:'Mit der 4-7-8-Atmung kombinieren.',
+ h:'',
+ L:[[U_UCLA,'UCLA Mindful – „Body Scan for Sleep“ (13 min, auch auf Deutsch)','geführt, kostenlos']]}
+];
+DATA.forEach((d,i)=>d.i=i);
+DATA.push(
+{n:'3-Minuten-Atemraum',kat:'10',art:'gu',kl:'01',hal:'03',eb:'01',dauer:'3 min',min:3,sk:'hourglass',
+ b:'Kurze Übung aus der achtsamkeitsbasierten kognitiven Therapie (MBCT) für den Alltag. Sie hat die Form einer Sanduhr: weit beginnen, auf den Atem bündeln, wieder weit werden.',
+ ab:['Gewahr werden: Gedanken, Gefühle und Körperempfindungen bemerken, ohne sie zu ändern.','Sammeln: Aufmerksamkeit auf das Atmen im Unterbauch bündeln, beim Abschweifen zurückkehren.','Weiten: Den ganzen Körper und die Haltung spüren, als ob der ganze Körper atmet.'],
+ z:'Mini-Pause, um aus dem Autopiloten auszusteigen – mehrmals täglich möglich.',
+ v:'Mit Audio lernen, später still allein in etwa drei Minuten.',
+ h:'',
+ L:[['https://franticworld.com/the-three-minute-breathing-space-meditation-is-now-free-to-download/','Frantic World (Mark Williams) – Three Minute Breathing Space (Englisch)','kostenlos'],['https://www.mentalhealth.org.uk/explore-mental-health/podcasts/three-minute-mindfulness-breathing-space','Mental Health Foundation – Three-minute mindfulness breathing space (Audio, Englisch)','geführt, kostenlos']]},
+{n:'Kinhin (Zen-Gehen)',kat:'57',art:'u',kl:'0',hal:'2',eb:'23',dauer:'5–10 min',min:5,sk:'kinhin',
+ b:'Gehmeditation des Zen zwischen zwei Sitzrunden. Die Hände liegen vor der Brust, man geht in Reihe, langsam (Sōtō) oder zügig (Rinzai).',
+ ab:['Rechte Hand zur Faust (Daumen innen) vor die Brust, linke Hand darüberlegen.','Aufrecht, Blick gesenkt.','Im traditionellen Sōtō-Stil pro Atemzug nur etwa einen halben Fuß weit vorgehen.','Mit der Glocke enden und zum Sitzen zurückkehren.'],
+ z:'Sammlung aus dem Sitzen in die Bewegung mitnehmen, Beine lockern.',
+ v:'Zügiges Kinhin im Rinzai-Stil.',
+ h:'',
+ L:[['https://tricycle.org/beginners/buddhism/walking-meditation/','Tricycle – Walking Meditation (u. a. Kinhin nach Yasutani Roshi, Englisch)','Artikel']]},
+{n:'Kerzenmeditation (Trataka)',kat:'4',art:'u',kl:'0',hal:'0',eb:'12',dauer:'5–15 min',min:8,sk:'candle',
+ b:'Yogische Konzentrationsübung: Der Blick ruht ohne Blinzeln auf einer Kerzenflamme, danach wird das Nachbild mit geschlossenen Augen betrachtet.',
+ ab:['Kerze ca. 60 cm entfernt, Flamme auf Augenhöhe, Raum dunkel und zugfrei.','Mit geschlossenen Augen den Atem beruhigen.','Augen öffnen, Blick auf die Mitte der Flamme knapp über dem Docht.','Wenn die Augen tränen oder ermüden: schließen, Handflächen sanft darüberlegen.','Das Nachbild zwischen den Augenbrauen halten, bis es verblasst.'],
+ z:'Konzentration und Ruhe des Blicks.',
+ v:'Danach in eine stille Sitzmeditation übergehen.',
+ h:'Augen nicht reiben. Bei Augenproblemen oder Epilepsie vorher ärztlich abklären. Kerze nie unbeaufsichtigt lassen.',
+ L:[['https://yogainternational.com/article/view/candlelight-insight-trataka','Yoga International – Candlelight Insight: Trataka (Englisch)','Anleitung']]},
+{n:'Mantra mit Alltagswort',kat:'4',art:'u',kl:'3',hal:'0',eb:'01',dauer:'15–20 min',min:15,sk:'word',
+ b:'Einfache Mantra-Meditation: Ein neutrales, angenehm klingendes Wort wie „Ruhe“ oder „eins“ wird innerlich wiederholt und dient als Anker.',
+ ab:['Bequem sitzen, Augen schließen.','Wort wählen und innerlich wiederholen, gern im Rhythmus des Atems.','Bei Gedanken freundlich zum Wort zurückkehren.'],
+ z:'Konzentration mit einem einfachen Anker, ohne Kurs.',
+ v:'Wort laut beginnen, dann flüstern, dann still.',
+ h:'',
+ L:[['https://www.tk.de/techniker/gesundheit-foerdern/stress-entspannung/aktiv-entspannen/meditationsuebungen-2007100','TK – Meditationsübungen (Deutsch)','Anleitung']]},
+{n:'Meditation mit einem Objekt',kat:'41',art:'u',kl:'0',hal:'0',eb:'0',dauer:'mehrmals 5 min',min:5,sk:'vase',
+ b:'Visuelle Meditation mit offenen Augen: Man betrachtet einen Gegenstand – Vase, Bild oder Pflanze – aufmerksam und ohne zu bewerten.',
+ ab:['Gegenstand in Augenhöhe stellen.','Ruhig betrachten: Form, Farbe, Licht, Schatten.','Abschweifen bemerken, Blick zurückführen.','Mehrere Runden von etwa 5 Minuten.'],
+ z:'Achtsames Sehen, guter Einstieg für Menschen, die mit geschlossenen Augen unruhig werden.',
+ v:'Natur draußen betrachten (Baum, Wolken).',
+ h:'',
+ L:[['https://www.tk.de/techniker/gesundheit-foerdern/stress-entspannung/aktiv-entspannen/meditationsuebungen-2007100','TK – Meditationsübungen (Deutsch)','Anleitung']]},
+{n:'Erste Sitzmeditation (1–3 min)',kat:'10',art:'u',kl:'0',hal:'0',eb:'0',dauer:'1–3 min, später 10–20',min:3,sk:'first',
+ b:'Ganz einfacher Start nach der AOK-Anleitung: aufrecht sitzen, Daumen und Zeigefinger berühren sich, auf den gleichmäßigen Atem achten.',
+ ab:['Schneidersitz auf Kissen oder aufrecht auf einem Stuhl, Kinn leicht zur Brust.','Handrücken auf den Knien, Daumen und Zeigefinger berühren sich.','Tief durchatmen, Augen schließen oder einen Punkt im Raum fixieren.','Auf den gleichmäßigen Atem achten.','Mit 1–3 Minuten beginnen, später auf 10–20 Minuten steigern.'],
+ z:'Niedrigschwelliger Einstieg und Gewohnheit aufbauen.',
+ v:'',
+ h:'',
+ L:[['https://www.aok.de/pk/magazin/wohlbefinden/achtsamkeit/meditation-und-achtsamkeitstraining/','AOK – Meditation und Achtsamkeitstraining (Deutsch)','Anleitung']]}
+);
+DATA.forEach((d,i)=>d.i=i);
+/* Skizzen-Engine: eigene schematische Figuren */
+const K={ink:'#2B2D3A',bg:'#EEF0F1',skin:'#F3DCC8',a:'#A9C8E8',b:'#E9C39B',c:'#E7B3C3',g:'#B9D9B2',v:'#C9B6E4',red:'#C2553A',blue:'#4F7FB0',gold:'#D8B44A',mat:'#D9CBB3',gray:'#C9CDD2'};
+const r1=n=>Math.round(n*10)/10;
+const ln=(x1,y1,x2,y2,w=3,c=K.ink,dash)=>`<line x1="${r1(x1)}" y1="${r1(y1)}" x2="${r1(x2)}" y2="${r1(y2)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"${dash?` stroke-dasharray="${dash}"`:''}/>`;
+const ci=(x,y,r,fill='none',c=K.ink,w=2,dash)=>`<circle cx="${r1(x)}" cy="${r1(y)}" r="${r1(r)}" fill="${fill}" stroke="${c}" stroke-width="${w}"${dash?` stroke-dasharray="${dash}"`:''}/>`;
+const rc=(x,y,w,h,fill='#fff',c=K.ink,sw=2,rx=3)=>`<rect x="${r1(x)}" y="${r1(y)}" width="${r1(w)}" height="${r1(h)}" rx="${rx}" fill="${fill}" stroke="${c}" stroke-width="${sw}"/>`;
+const pa=(d,c=K.ink,w=2.5,fill='none',dash)=>`<path d="${d}" fill="${fill}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"${dash?` stroke-dasharray="${dash}"`:''}/>`;
+const tx=(x,y,s,sz=14,anc='middle',c=K.ink,wt=600)=>`<text x="${x}" y="${y}" font-size="${sz}" text-anchor="${anc}" fill="${c}" font-weight="${wt}">${s}</text>`;
+const poly=(pts,fill='#fff',c=K.ink,w=2)=>`<polygon points="${pts.map(p=>r1(p[0])+','+r1(p[1])).join(' ')}" fill="${fill}" stroke="${c}" stroke-width="${w}" stroke-linejoin="round"/>`;
+const arr=(x1,y1,x2,y2,c=K.red,w=2.5)=>{const a=Math.atan2(y2-y1,x2-x1),h=7;return ln(x1,y1,x2,y2,w,c)+ln(x2,y2,x2-h*Math.cos(a-.5),y2-h*Math.sin(a-.5),w,c)+ln(x2,y2,x2-h*Math.cos(a+.5),y2-h*Math.sin(a+.5),w,c)};
+const floor=(y=190)=>`<rect x="0" y="${y}" width="400" height="${222-y}" fill="#E2DED6"/>`+ln(0,y,400,y,2.5);
+const bub=(x,y,s,w=70)=>pa(`M${x-w/2} ${y-14} h${w} a6 6 0 0 1 6 6 v14 a6 6 0 0 1 -6 6 h${-w+14} l-8 8 l2 -8 h-8 a6 6 0 0 1 -6 -6 v-14 a6 6 0 0 1 6 -6 z`,K.ink,1.8,'#fff')+tx(x,y+5,s,11.5);
+const heart=(x,y,s=1,c=K.red)=>pa(`M${x} ${y+8*s} C${x-14*s} ${y-2*s} ${x-10*s} ${y-14*s} ${x} ${y-6*s} C${x+10*s} ${y-14*s} ${x+14*s} ${y-2*s} ${x} ${y+8*s} Z`,K.ink,1.6,c);
+const wave=(x0,x1,y,amp,per,c=K.blue,dash='')=>{let d='';for(let x=x0;x<=x1;x+=4){d+=(x==x0?'M':'L')+r1(x)+' '+r1(y+Math.sin((x-x0)/per*2*Math.PI)*amp)}return pa(d,c,2.2,'none',dash)};
+const arcs=(x,y,n=3,c=K.blue,dir=1)=>Array.from({length:n},(_,i)=>pa(`M${x+dir*(10+i*10)} ${y-10-i*7} Q${x+dir*(16+i*12)} ${y} ${x+dir*(10+i*10)} ${y+10+i*7}`,c,2)).join('');
+const cushion=(x,y,c=K.v)=>`<ellipse cx="${x}" cy="${y-5}" rx="44" ry="9" fill="${c}" stroke="${K.ink}" stroke-width="2"/>`;
+let OUT,INN;const seg=(a,b,w,c)=>{OUT+=ln(a[0],a[1],b[0],b[1],w+4,K.ink);INN+=ln(a[0],a[1],b[0],b[1],w,c)};
+/* Sitzende Figur im Schneidersitz. o: s Skala, c Farbe, hands knee|lap|heart|up|nose|chest, eyes open|closed|down */
+function sit(x,y,o={}){const s=o.s||1,c=o.c||K.a;OUT='';INN='';y-=10*s;
+ const hip=[x,y-6*s],sh=[x,y-46*s],kL=[x-34*s,y],kR=[x+34*s,y],fL=[x+12*s,y+2*s],fR=[x-12*s,y+2*s];
+ seg(hip,kL,9,c);seg(hip,kR,9,c);seg(kL,fL,7,c);seg(kR,fR,7,c);seg(hip,sh,12,c);
+ const H={knee:[[x-30*s,y-6*s],[x+30*s,y-6*s]],lap:[[x-4*s,y-10*s],[x+4*s,y-10*s]],heart:[[x-2*s,sh[1]+16*s],[x+2*s,sh[1]+16*s]],up:[[x-34*s,sh[1]-26*s],[x+34*s,sh[1]-26*s]],nose:[[x-30*s,y-6*s],[x+3*s,sh[1]-12*s]],chest:[[x-6*s,sh[1]+12*s],[x+6*s,sh[1]+20*s]]}[o.hands||'knee'];
+ [-1,1].forEach((d,i)=>{const el=o.hands==='up'?[x+d*26*s,sh[1]+4*s]:[x+d*20*s,sh[1]+24*s];seg(sh,el,6,c);seg(el,H[i],5.5,c)});
+ const hx=x,hy=sh[1]-13*s;let hd=ci(hx,hy,10*s,K.skin,K.ink,2.2);
+ if(o.eyes!=='open'){hd+=pa(`M${hx-6*s} ${hy} q2 2 4 0 M${hx+2*s} ${hy} q2 2 4 0`,K.ink,1.4)}else hd+=ci(hx-3.5*s,hy-1,1.2,K.ink,K.ink,1)+ci(hx+3.5*s,hy-1,1.2,K.ink,K.ink,1);
+ return OUT+INN+hd}
+function lie(x,y,o={}){const s=o.s||1,c=o.c||K.a;OUT='';INN='';
+ const head=[x-92*s,y-12*s],sh=[x-70*s,y-10*s],hip=[x+5*s,y-10*s],kn=[x+50*s,y-10*s],ft=[x+95*s,y-10*s];
+ seg(sh,hip,13,c);seg(hip,kn,9,c);seg(kn,ft,7,c);seg(sh,[x-30*s,y-5*s],6,c);seg([x-30*s,y-5*s],[x+5*s,y-4*s],5.5,c);
+ return rc(x-120*s,y-2,240*s,8,K.mat,K.ink,1.6,3)+OUT+INN+pa(`M${ft[0]} ${ft[1]} l4 -14`,K.ink,6)+pa(`M${ft[0]} ${ft[1]} l4 -14`,c,2.5)+ci(head[0],head[1],10*s,K.skin,K.ink,2.2)+(o.blanket?pa(`M${x-60*s} ${y-22*s} Q${x} ${y-32*s} ${x+80*s} ${y-20*s} L${x+80*s} ${y-2} L${x-60*s} ${y-2} Z`,K.ink,2,o.blanket):'')}
+function stand(x,y,o={}){const s=o.s||1,c=o.c||K.a,st=o.step||0;OUT='';INN='';
+ const hip=[x,y-40*s],sh=[x,y-72*s];const f1=[x-10*s-st*s,y],f2=[x+10*s+st*s,y-(o.lift||0)*s];
+ [f1,f2].forEach(f=>{const k=[(hip[0]+f[0])/2+3*s,(hip[1]+f[1])/2];seg(hip,k,8,c);seg(k,f,7,c)});seg(hip,sh,12,c);
+ const A=o.arms||[[x-14*s,y-46*s],[x+14*s,y-46*s]];A.forEach(h=>{const el=[(sh[0]+h[0])/2+(h[0]<x?-4:4)*s,(sh[1]+h[1])/2];seg(sh,el,6,c);seg(el,h,5.5,c)});
+ return OUT+INN+ci(x,sh[1]-13*s,10*s,K.skin,K.ink,2.2)}
+const SVG=(body,bg=K.bg)=>`<svg viewBox="0 0 400 220" font-family="Fira Sans,Segoe UI,Arial,sans-serif"><rect width="400" height="220" fill="${bg}"/>${body}</svg>`;
+const moon=(x,y)=>pa(`M${x} ${y-16} A16 16 0 1 0 ${x+14} ${y+8} A12 12 0 1 1 ${x} ${y-16} Z`,K.ink,1.8,K.gold);
+const star=(x,y)=>tx(x,y,'✦',12,'middle',K.gold,400);
+const bellS=(x,y)=>pa(`M${x-18} ${y} Q${x-16} ${y-30} ${x} ${y-32} Q${x+16} ${y-30} ${x+18} ${y} Z`,K.ink,2,K.gold)+ln(x-22,y,x+22,y,3)+ci(x,y+5,3,K.ink);
+const SK={
+ count:()=>floor()+cushion(200,190)+sit(200,190,{hands:'lap'})+[1,2,3,4,5].map((n,i)=>tx(70+i*12,60+i*14,n,14+i*2,'middle',K.blue)).join('')+[6,7,8,9,10].map((n,i)=>tx(270+i*14,116-i*14,n,22-i*1.5,'middle',K.blue)).join(''),
+ box:()=>{const b=rc(240,50,90,90,'none',K.blue,2.5,4);return floor()+cushion(110,190)+sit(110,190,{})+b+tx(285,42,'ein 4',12)+tx(338,99,'halten 4',12,'start')+tx(285,160,'aus 4',12)+tx(232,99,'halten 4',12,'end')+arr(252,50,318,50,K.red)+arr(330,62,330,128,K.red)+arr(318,140,252,140,K.red)+arr(240,128,240,62,K.red)},
+ '478':()=>floor()+cushion(120,190)+sit(120,190,{})+[['4','ein',K.blue,40],['7','halten',K.gold,80],['8','aus',K.red,120]].map(([n,t,c,yy],i)=>rc(240,yy-22,40,30,'#fff',c,2.5,6)+tx(260,yy-1,n,18,'middle',c,700)+tx(292,yy-2,t,13,'start')).join('')+tx(300,170,'× 4 Atemzüge',13),
+ nose:()=>floor()+cushion(200,190)+sit(200,190,{hands:'nose'})+arr(232,58,280,40,K.blue)+arr(280,80,232,66,K.red)+tx(300,38,'links ein',12,'start',K.blue)+tx(300,84,'rechts aus',12,'start',K.red),
+ waves:()=>floor()+lie(200,186,{blanket:K.g})+wave(60,340,70,16,110,K.blue)+wave(60,340,100,10,110,K.v,'6 4')+tx(200,36,'♪ mit oder ohne Musik',13),
+ scanSit:()=>floor()+`<rect x="0" y="0" width="400" height="190" fill="none"/>`+rc(160,120,80,8,K.mat)+ln(170,128,170,190,4)+ln(230,128,230,190,4)+sit(200,124,{hands:'knee',s:.9})+ln(130,52,270,52,2.2,K.blue,'6 4')+arr(290,46,290,170,K.blue)+tx(320,110,'3 min',13,'start'),
+ scanLie:()=>floor()+lie(200,186,{})+`<rect x="150" y="120" width="40" height="70" fill="${K.a}" opacity=".35"/>`+ln(150,120,150,190,2,K.blue,'4 3')+ln(190,120,190,190,2,K.blue,'4 3')+arr(110,110,290,110,K.blue)+tx(200,96,'Kopf … bis … Fuß',13),
+ pmr:()=>floor()+cushion(130,190,K.b)+sit(130,190,{hands:'knee'})+tx(250,70,'anspannen',15,'start',K.red)+tx(250,120,'lösen',15,'start',K.blue)+pa('M235 66 l-12 6 l12 6',K.red,2.4)+wave(250,370,140,6,40,K.blue),
+ raisin:()=>floor()+`<ellipse cx="200" cy="140" rx="24" ry="16" fill="#7A4E3A" stroke="${K.ink}" stroke-width="2"/>`+pa('M186 136 q8 -6 14 2 M200 146 q8 -6 14 0',K.ink,1.4)+['sehen','riechen','fühlen','hören','schmecken'].map((t,i)=>{const a=-Math.PI/2+i*2*Math.PI/5,xx=200+Math.cos(a)*120,yy=120+Math.sin(a)*78;return tx(xx,yy,t,13)+ln(200+Math.cos(a)*40,140+Math.sin(a)*26,200+Math.cos(a)*90,124+Math.sin(a)*62,1.5,K.blue,'3 3')}).join(''),
+ sound:()=>floor()+cushion(200,190)+sit(200,190,{})+arcs(222,66,3,K.blue,1)+arcs(178,66,3,K.blue,-1)+tx(80,80,'Atem',14,'middle',K.blue)+tx(320,80,'Klang',14,'middle',K.blue)+tx(320,150,'Körper',14,'middle',K.blue),
+ sit:()=>floor()+cushion(200,190)+sit(200,190,{hands:'lap'})+ci(200,92,70,'none',K.v,2,'5 5')+tx(200,30,'30–45 min',13),
+ mountain:()=>poly([[10,190],[130,50],[200,120],[260,70],[390,190]],K.g,K.ink,2.5)+poly([[130,50],[112,72],[148,72]],'#fff',K.ink,1.6)+floor()+cushion(200,190)+sit(200,190,{hands:'lap',c:K.a})+ci(340,40,14,K.gold,K.ink,1.8),
+ lake:()=>`<rect x="0" y="120" width="400" height="102" fill="#BFD7EA"/>`+wave(0,400,124,4,40,K.ink)+wave(30,370,160,2,60,K.blue,'6 6')+wave(30,370,190,1,80,K.blue,'6 6')+poly([[0,120],[60,70],[120,120]],K.g,K.ink,2)+poly([[260,120],[330,60],[400,120]],K.g,K.ink,2)+tx(200,210,'Tiefe: ruhig',12,'middle',K.ink),
+ walk:()=>floor()+stand(150,190,{step:6})+[220,250,280,310,340].map((x,i)=>`<ellipse cx="${x}" cy="${196+(i%2)*8}" rx="9" ry="4" fill="${K.gray}" stroke="${K.ink}" stroke-width="1.4"/>`).join('')+tx(280,60,'heben · bewegen · setzen',13),
+ yoga:()=>floor()+rc(80,186,240,6,K.mat,K.ink,1.6,3)+stand(200,186,{arms:[[178,82],[222,82]]})+tx(320,60,'achtsam',13)+tx(320,78,'bewegen',13),
+ heart:()=>floor()+cushion(200,190)+sit(200,190,{hands:'heart',c:K.c})+[[200,60,40],[200,60,80],[200,60,120]].map(([x,y,r],i)=>`<ellipse cx="${x}" cy="${y+40}" rx="${r+30}" ry="${r*.6+20}" fill="none" stroke="${K.red}" stroke-width="1.8" stroke-dasharray="5 5" opacity="${1-i*.25}"/>`).join('')+heart(80,60)+heart(320,60)+heart(60,150,.8)+heart(340,150,.8),
+ handHeart:()=>floor()+cushion(200,190)+sit(200,190,{hands:'chest',c:K.c})+heart(200,82,.9)+bub(300,60,'freundlich zu mir',112),
+ rain:()=>floor()+cushion(200,190)+sit(200,190,{c:K.c})+['R','A','I','N'].map((t,i)=>ci(70+i*0,46+i*38,15,'#fff',K.blue,2.2)+tx(70,52+i*38,t,16,'middle',K.blue,700)).join('')+[0,1,2,3,4,5].map(i=>ln(270+i*16,30+(i%2)*14,264+i*16,46+(i%2)*14,2,K.blue)).join(''),
+ tonglen:()=>floor()+cushion(200,190)+sit(200,190,{})+arr(330,70,236,92,'#6B7078')+arr(164,92,70,70,K.gold)+tx(340,58,'Schwere ein',12,'middle','#6B7078')+tx(60,58,'Licht aus',12,'middle',K.gold),
+ cloud:()=>floor()+cushion(200,190)+sit(200,190,{hands:'lap'})+pa('M250 70 q0 -20 20 -20 q10 -16 30 -6 q20 -6 26 12 q16 4 8 20 h-78 q-10 -4 -6 -6 z',K.ink,2,'#D3D7DE')+arr(240,80,224,96,K.blue),
+ note:()=>floor()+cushion(200,190)+sit(200,190,{})+[['denken',70,60],['hören',320,60],['heben',80,140],['senken',320,140]].map(([t,x,y])=>bub(x,y,t,64)).join(''),
+ retreat:()=>floor()+[90,160,240,310].map((x,i)=>cushion(x,190,i%2?K.v:K.g)+sit(x,190,{s:.75,hands:'lap'})).join('')+tx(200,40,'10 Tage · edles Schweigen',14)+tx(200,62,'🤫',18),
+ zazen:()=>floor()+`<rect x="0" y="0" width="400" height="190" fill="#F4F1EA"/>`+ln(0,190,400,190,2.5)+cushion(200,190,'#2B2D3A')+sit(200,190,{hands:'lap',eyes:'open',c:'#5A5E6E'})+pa('M60 120 a40 40 0 1 1 6 6',K.ink,6)+tx(330,70,'nur sitzen',13),
+ bell:()=>floor()+cushion(160,190)+sit(160,190,{hands:'lap'})+bellS(310,150)+arcs(310,120,3,K.gold,1)+arcs(310,120,3,K.gold,-1),
+ mantra:()=>floor()+cushion(200,190)+sit(200,190,{hands:'knee'})+['Saa','Taa','Naa','Maa'].map((t,i)=>tx(70+i*0,50+i*34,t,16,'middle',K.red)).join('')+['laut','flüstern','still','flüstern','laut'].map((t,i)=>tx(330,40+i*28,t,12,'middle',i==2?K.blue:K.ink)).join(''),
+ tm:()=>floor()+rc(150,130,100,10,K.mat)+ln(160,140,160,190,4)+ln(240,140,240,190,4)+sit(200,136,{hands:'lap',s:.9})+bub(300,50,'… Mantra …',96)+tx(80,60,'2× täglich',14),
+ nidra:()=>floor()+lie(200,186,{blanket:K.v})+moon(330,50)+star(260,40)+star(80,60)+star(140,30),
+ sleep:()=>`<rect width="400" height="220" fill="#DCDDEB"/>`+floor()+rc(60,150,280,30,'#fff',K.ink,2,6)+lie(200,160,{blanket:K.v,s:.95})+moon(320,50)+star(250,36)+star(90,46)+tx(160,90,'z z z',16,'middle',K.blue)
+};
+/* Stufen, Kategorien, Filter */
+const EB=[{n:'Einsteiger',farbe:'#B8DDB0',dunkel:'#3E7A3A',ht:'#2B2D3A',pt:'Stufe 1',steck:[['Stufe','1 – Einsteiger'],['Ziel','Ankommen und Grundlagen lernen: Atem als Anker, Körper spüren, Abschweifen bemerken'],['Dauer','3–10 Minuten täglich; geführte Audios erleichtern den Einstieg'],['Tipp','Feste Zeit und fester Ort helfen mehr als lange Sitzungen']]},
+{n:'Fortgeschrittene',farbe:'#A9C8E8',dunkel:'#2F6797',ht:'#2B2D3A',pt:'Stufe 2',steck:[['Stufe','2 – Fortgeschrittene'],['Ziel','Längere Sitzungen, verschiedene Anker, Mitgefühl und Umgang mit schwierigen Gefühlen'],['Dauer','15–30 Minuten; zunehmend ungeführt'],['Tipp','Strukturiertes Programm wie ein 8-Wochen-MBSR-Kurs gibt Halt']]},
+{n:'Erfahrene',farbe:'#C9B6E4',dunkel:'#5A4486',ht:'#2B2D3A',pt:'Stufe 3',steck:[['Stufe','3 – Erfahrene'],['Ziel','Stille ohne Anleitung, Einsichtsmeditation, Mantra- und Mitgefühlspraxis vertiefen'],['Dauer','30–45 Minuten, auch mehrmals täglich'],['Tipp','Halbtage oder Tage der Stille einplanen; Lehrer oder Gruppe suchen']]},
+{n:'Profis',farbe:'#33364A',dunkel:'#33364A',ht:'#FFFFFF',pt:'Stufe 4',steck:[['Stufe','4 – Profis'],['Ziel','Retreats, offenes Gewahrsein (Zazen), traditionelle Praxis über lange Zeiträume'],['Dauer','Mehrere Sitzungen täglich, mehrtägige Retreats'],['Tipp','Erfahrene Lehrkraft begleiten lassen, besonders bei Intensiv-Retreats']]}];
+const KAT=[{sym:'🌬️',n:'Atem'},{sym:'🧘',n:'Achtsamkeit'},{sym:'🫀',n:'Körper & Entspannung'},{sym:'💗',n:'Mitgefühl'},{sym:'🔔',n:'Mantra'},{sym:'🚶',n:'Bewegung'},{sym:'🌙',n:'Schlaf'},{sym:'🌌',n:'Stille & Einsicht'}];
+const ART={g:'Geführt',u:'Ungeführt'};
+const KL=['Still','Stimme','Musik','Mantra / Glocke'];
+const HAL=['Sitzen','Liegen','Gehen / Bewegung','Alltag (überall)'];
+const PH=['Ankommen','Hauptteil','Ausklang'];
+const ABRUF='17.12.2026';
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const lnk=(u,t)=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`;
+const leer=()=>({v:1,ebene:0,alle:false,sel:[0,1,2,3],titel:'',datum:'',notiz:'',items:PH.map(()=>[])});
+let S=leer();try{const x=JSON.parse(localStorage.getItem('med_planer_v1'));if(x&&x.v===1)S=Object.assign(leer(),x)}catch(e){}
+const save=()=>{try{localStorage.setItem('med_planer_v1',JSON.stringify(S))}catch(e){}};
+const F={kat:new Set(),art:new Set(),kl:new Set(),hal:new Set()};
+const has=(d,k,v)=>d[k].includes(String(v));
+const hc=d=>{const l=d.eb.split('').map(Number);const e=S.alle?(l.find(x=>S.sel.includes(x))??l[0]):(l.includes(S.ebene)?S.ebene:l[0]);return{bg:EB[e].farbe,fg:e===3?'#fff':'#2B2D3A'}};
+function stufeKarten(){return DATA.filter(d=>S.alle?d.eb.split('').some(e=>S.sel.includes(+e)):d.eb.includes(String(S.ebene)))}
+const allT=d=>d._t||(d._t=(d.n+' '+d.b+' '+d.z+' '+d.v+' '+d.ab.join(' ')).toLowerCase());
+const qOk=d=>{const q=document.getElementById('q').value.toLowerCase().trim();return !q||allT(d).includes(q)};
+function ok(d,skip){const g=k=>skip===k||!F[k].size||[...F[k]].some(v=>has(d,k,v));return g('kat')&&g('art')&&g('kl')&&g('hal')&&qOk(d)}
+function setF(k,v){if(v==='')F[k].clear();else F[k].has(v)?F[k].delete(v):F[k].add(v);chips();liste()}
+function resetF(){for(const k in F)F[k].clear();document.getElementById('q').value='';chips();liste()}
+function kopf(){const e=EB[S.ebene];document.getElementById('titelEtappe').textContent=e.pt+' · '+e.n;
+ document.getElementById('etappen').innerHTML=EB.map((s,i)=>`<button class="${i===S.ebene?'on':''}" onclick="setEb(${i})"><i style="background:${s.farbe}"></i>${s.n}</button>`).join('');
+ document.getElementById('steck').innerHTML=e.steck.map(([k,v])=>`<div><b>${k}</b>${esc(v)}</div>`).join('');
+ const r=document.documentElement.style;r.setProperty('--e',e.farbe);r.setProperty('--ed',e.dunkel);r.setProperty('--ht',e.ht);document.querySelector('header').style.color=e.ht}
+function setEb(i){S.ebene=i;save();kopf();chips();liste();zeichne()}
+function stufenUI(){document.getElementById('alleSt').checked=!!S.alle;
+ document.getElementById('stz').innerHTML=EB.map((n,i)=>`<label class="${S.alle?'':'dis'}" style="${S.sel.includes(i)&&S.alle?'background:'+n.farbe+';border-color:#2B2D3A55;color:'+(i==3?'#fff':'#2B2D3A'):''}"><input type="checkbox" ${S.sel.includes(i)?'checked':''} ${S.alle?'':'disabled'} onchange="setSt(${i},this.checked)">${n.n}</label>`).join('')}
+function setAlle(on){S.alle=on;if(on&&!S.sel.length)S.sel=[0,1,2,3];save();chips();liste()}
+function setSt(i,on){const s=new Set(S.sel);on?s.add(i):s.delete(i);S.sel=[0,1,2,3].filter(x=>s.has(x));save();chips();liste()}
+function chips(){stufenUI();const Kd=stufeKarten();
+ const cnt=(k,v)=>Kd.filter(d=>ok(d,k)&&has(d,k,v)).length;const all=k=>Kd.filter(d=>ok(d,k)).length;
+ const row=(id,k,arr2,lab)=>document.getElementById(id).innerHTML=`<span class="chip ${F[k].size?'':'on'}" onclick="setF('${k}','')">Alle · ${all(k)}</span>`+arr2.map(([v,t])=>`<span class="chip ${F[k].has(v)?'on':''}" onclick="setF('${k}','${v}')">${esc(t)} · ${cnt(k,v)}</span>`).join('');
+ row('fkat','kat',KAT.map((f,i)=>[String(i),f.sym+' '+f.n]));row('fart','art',Object.entries(ART));row('fkl','kl',KL.map((t,i)=>[String(i),t]));row('fhal','hal',HAL.map((t,i)=>[String(i),t]))}
+const ebHtml=d=>`<span class="stt" title="Stufen">${EB.map((e,i)=>`<b class="${d.eb.includes(i)?'':'o'}" style="background:${e.farbe}"></b>`).join('')}</span>`;
+const artT=d=>[...d.art].map(a=>ART[a]).join(' / ');
+function liste(){const Kd=stufeKarten();const L=Kd.filter(d=>ok(d));
+ document.getElementById('treffer').textContent=`${L.length} von ${Kd.length} Meditationen `+(S.alle?'der gewählten Stufen':'dieser Stufe');
+ document.getElementById('list').innerHTML=L.map(d=>{const kurz=d.b.length>150?d.b.slice(0,150).replace(/\s+\S*$/,'')+' …':d.b;
+  return `<div class="c"><div class="h" style="background:${hc(d).bg};color:${hc(d).fg}" draggable="true" ondragstart="drag(event,${d.i})" title="In eine Phase ziehen"><small>${[...d.kat].map(k=>KAT[+k].n).join(' · ')}</small><b>${esc(d.n)}</b></div>
+  <div class="sk" onclick="zeig(${d.i})" title="Details öffnen">${SVG(SK[d.sk]())}</div>
+  <div class="m">${ebHtml(d)}<span>${[...d.kat].map(k=>KAT[+k].sym).join('')} ${artT(d)}</span><span>· ${[...d.kl].map(k=>KL[+k]).join(', ')}</span><span>· ⏱ ${esc(d.dauer)}</span></div>
+  <div class="z">${esc(kurz)}</div>
+  <div class="a"><button onclick="zeig(${d.i})">Details</button>${BR[d.i]?`<button onclick="atem(${d.i})" title="Atem-Trainer">🌬️ Trainer</button>`:''}<select onchange="plus(${d.i},this.value);this.value=''"><option value="">+ in Phase …</option>${PH.map((p,i)=>`<option value="${i}">${p}</option>`).join('')}</select></div></div>`}).join('')||'<div class="warn">Keine Treffer – Filter lockern oder „Alle Stufen freischalten“.</div>'}
+function zeig(i){stopBT();const d=DATA[i],g=document.getElementById('dlg');
+ g.innerHTML=`<div class="hh" style="background:${hc(d).bg};color:${hc(d).fg}"><button class="xz" onclick="document.getElementById('dlg').close()" aria-label="Schließen" title="Schließen">×</button><small>${[...d.kat].map(k=>KAT[+k].sym+' '+KAT[+k].n).join(' · ')}</small><h2 style="margin:4px 0 0">${esc(d.n)}</h2></div><div class="b">${SVG(SK[d.sk]())}
+ <div class="warn" style="margin:4px 0 0">Eigene schematische Skizze.</div>
+ <div style="margin:6px 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center">${ebHtml(d)} <span class="tag">${[...d.eb].map(e=>EB[+e].n).join(', ')}</span><span class="tag">${artT(d)}</span><span class="tag">${[...d.kl].map(k=>KL[+k]).join(', ')}</span><span class="tag">${[...d.hal].map(h=>HAL[+h]).join(', ')}</span><span class="tag">⏱ ${esc(d.dauer)}</span></div>
+ ${BR[i]?`<p style="text-align:center;margin:8px 0"><button class="p" onclick="atem(${i})">🌬️ Atem-Trainer starten</button></p>`:''}<h4>Beschreibung</h4><p>${esc(d.b)}</p>
+ <h4>Ablauf</h4><ol>${d.ab.map(x=>'<li>'+esc(x)+'</li>').join('')}</ol>
+ <h4>Wirkung / Ziel</h4><p>${esc(d.z)}</p>
+ ${d.v?`<h4>Variationen</h4><div class="vb">${esc(d.v)}</div>`:''}
+ ${d.h?`<h4>Hinweise</h4><div class="sich">${esc(d.h)}</div>`:''}
+ <h4>Links zum Üben &amp; Nachlesen</h4><ul class="lk">${d.L.map(([u,t,n])=>`<li>${lnk(u,t)} <span class="warn">· ${esc(n)}</span></li>`).join('')}</ul>
+ <div class="q">Beschreibung in eigenen Worten nach den verlinkten Quellen (Abruf ${ABRUF}). Inhalte, Preise und Verfügbarkeit der externen Angebote können sich ändern.</div>
+ <p style="text-align:right"><select onchange="plus(${i},this.value);this.value='';document.getElementById('dlg').close()"><option value="">+ in Phase …</option>${PH.map((p,k)=>`<option value="${k}">${p}</option>`).join('')}</select> <button onclick="document.getElementById('dlg').close()">Schließen</button></p></div>`;if(!g.open)g.showModal()}
+function infoLv(){const g=document.getElementById('dlg');
+ const R=[['https://www.uclahealth.org/uclamindful/guided-meditations','UCLA Mindful – kostenlose geführte Meditationen','u. a. auf Deutsch (7 Meditationen)'],['https://palousemindfulness.com/MBSR/','Palouse Mindfulness – kostenloser 8-Wochen-MBSR-Kurs','Englisch'],['https://palousemindfulness.com/guidedmeditations.html','Palouse Mindfulness – 13 geführte Übungen','Englisch, kostenlos'],['https://www.tk.de/techniker/gesundheit-foerdern/stress-entspannung/achtsamkeit-meditation_2079084','Techniker Krankenkasse – Achtsamkeit und Meditation','Deutsch, Audios'],['https://insighttimer.com/meditation-topics/guided_mindfulness','Insight Timer – freie Audio-Bibliothek','viele Sprachen, App mit Timer'],['https://www.tarabrach.com/RAIN/','Tara Brach – RAIN und geführte Meditationen','spendenbasiert'],['https://www.vridhamma.org/10-Day-Courses','Vipassana-Kurse nach S. N. Goenka','spendenbasiert'],['https://www.tk.de/techniker/gesundheit-foerdern/stress-entspannung/aktiv-entspannen/meditationsuebungen-2007100','TK – Meditationsübungen','Deutsch, Anleitungen'],['https://www.aok.de/pk/magazin/wohlbefinden/achtsamkeit/meditation-und-achtsamkeitstraining/','AOK – Meditation und Achtsamkeitstraining','Deutsch, Einstieg'],['https://franticworld.com/the-three-minute-breathing-space-meditation-is-now-free-to-download/','Frantic World – 3-Minuten-Atemraum','Englisch, kostenlos']];
+ g.innerHTML=`<div class="hh" style="background:var(--e);color:var(--ht)"><button class="xz" onclick="document.getElementById('dlg').close()" aria-label="Schließen" title="Schließen">×</button><small>Info</small><h2 style="margin:4px 0 0">Die vier Stufen &amp; Quellen</h2></div><div class="b">
+ <p>Die Stufen sind eine eigene Einteilung dieser App als Orientierung – keine offizielle Norm. Jede Meditation kann mehreren Stufen zugeordnet sein. Im Zweifel mit Stufe 1 beginnen.</p>
+ <table class="lv"><tr><th>Stufe</th><th>Ziel</th><th>Dauer</th><th>Tipp</th></tr>${EB.map(e=>`<tr><th><span class="badge" style="background:${e.farbe}"></span>${e.n}</th>${e.steck.slice(1).map(s=>`<td>${esc(s[1])}</td>`).join('')}</tr>`).join('')}</table>
+ <h4>Gute Startpunkte (geprüfte Links)</h4><ul class="lk">${R.map(([u,t,n])=>`<li>${lnk(u,t)} <span class="warn">· ${esc(n)}</span></li>`).join('')}</ul>
+ <div class="sich">Meditation ersetzt keine ärztliche oder psychotherapeutische Behandlung. Bei Trauma, Depression, Psychose oder starken Ängsten vor intensiver Praxis (z. B. Retreats) mit einer Fachperson sprechen.</div>
+ <div class="q">Alle Links am ${ABRUF} geprüft.</div>
+ <p style="text-align:right"><button onclick="document.getElementById('dlg').close()">Schließen</button></p></div>`;if(!g.open)g.showModal()}
+/* Session */
+function plus(id,p){if(p==='')return;S.items[+p].push({id:+id,min:DATA[+id].min});save();zeichne()}
+function del(p,j){S.items[p].splice(j,1);save();zeichne()}
+function move(p,j,dx){const a=S.items[p],k=j+dx;if(k<0||k>=a.length)return;[a[j],a[k]]=[a[k],a[j]];save();zeichne()}
+function setMin(p,j,v){S.items[p][j].min=Math.max(0,+v||0);save();summe()}
+function leeren(){S.items=PH.map(()=>[]);save();zeichne()}
+let dragId=null;function drag(e,id){dragId=id;e.dataTransfer.setData('text/plain',String(id));e.dataTransfer.effectAllowed='copy'}
+function zeichne(){document.getElementById('titel').value=S.titel;document.getElementById('datum').value=S.datum;document.getElementById('notiz').value=S.notiz;
+ document.getElementById('phasen').innerHTML=PH.map((p,i)=>`<div class="ph" data-p="${i}"><h3><span>${p}</span><span class="warn" style="margin:0"></span></h3>${S.items[i].map((it,j)=>`<div class="it"><span class="nm" onclick="zeig(${it.id})">${esc(DATA[it.id].n)}</span><input type="number" min="0" value="${it.min}" onchange="setMin(${i},${j},this.value)" title="Minuten"><span class="warn" style="margin:0">min</span><button onclick="move(${i},${j},-1)">▲</button><button onclick="move(${i},${j},1)">▼</button><button onclick="del(${i},${j})">✕</button></div>`).join('')||'<div class="warn">Karte hierher ziehen …</div>'}</div>`).join('');
+ document.querySelectorAll('.ph').forEach(el=>{el.ondragover=e=>{e.preventDefault();el.classList.add('ziel')};el.ondragleave=()=>el.classList.remove('ziel');el.ondrop=e=>{e.preventDefault();el.classList.remove('ziel');if(dragId!=null)plus(dragId,el.dataset.p);dragId=null}});
+ summe()}
+function summe(){const t=S.items.map(a=>a.reduce((x,y)=>x+y.min,0)),g=t.reduce((a,b)=>a+b,0);document.getElementById('sum').textContent='Gesamt: '+g+' min';
+ document.querySelectorAll('.ph h3 .warn').forEach((el,i)=>el.textContent=t[i]+' min')}
+function drucke(){const rows=PH.map((p,i)=>S.items[i].length?`<h2>${p} · ${S.items[i].reduce((a,x)=>a+x.min,0)} min</h2>`+S.items[i].map(it=>{const d=DATA[it.id];return `<div class="r">${SVG(SK[d.sk]())}<div><b>${esc(d.n)}</b> <span class="m">· ${it.min} min · ${artT(d)}</span><p>${esc(d.b)}</p><ol>${d.ab.map(x=>'<li>'+esc(x)+'</li>').join('')}</ol><p class="m">${d.L.map(l=>esc(l[1])+': '+esc(l[0])).join('<br>')}</p></div></div>`}).join(''):'').join('');
+ const g=S.items.flat().reduce((a,x)=>a+x.min,0);
+ const doc=`<!doctype html><html lang="de"><head><meta charset="utf-8"><title>${esc(S.titel||'Meditations-Session')}</title><style>body{font-family:"Fira Sans","Segoe UI",Arial,sans-serif;margin:0;color:#2B2D3A}.pg{max-width:190mm;margin:10mm auto;padding:0 6mm}h1{font-size:20px;margin:0 0 2px}h2{font-size:13px;letter-spacing:.1em;text-transform:uppercase;border-bottom:2px solid ${EB[S.ebene].farbe};padding:4px 0;margin:14px 0 6px}.r{display:flex;gap:10px;padding:6px 0;border-bottom:1px solid #D9DCD6;page-break-inside:avoid}.r svg{width:62mm;height:auto;flex:none;border:1px solid #D9DCD6;border-radius:4px}.r b{font-size:14px}.r p,.r li{margin:3px 0;font-size:12px}.r ol{margin:2px 0 2px 18px;padding:0}.m{font-size:11px;color:#6B7078;word-break:break-all}.leiste{position:sticky;top:0;background:#2B2D3A;padding:8px;text-align:center}.leiste button{font:inherit;padding:6px 14px;border-radius:6px;border:0;cursor:pointer;margin:0 4px}@media print{.leiste{display:none}}</style></head><body><div class="leiste"><button onclick="window.print()">Als PDF / Drucken</button><button onclick="window.close()">Schließen</button></div><div class="pg"><h1>${esc(S.titel||'Meditations-Session')}</h1><div class="m">${esc(S.datum)} ${esc(S.notiz)} · Gesamt ${g} min · Stufe: ${EB[S.ebene].n}</div>${rows||'<p>Noch keine Übungen gewählt.</p>'}</div></body></html>`;
+ const txt=(S.titel||'Meditations-Session')+'\n'+[S.datum,S.notiz].filter(Boolean).join(' · ')+'\nGesamt: '+g+' min\n\n'+PH.map((p,i)=>S.items[i].length?p.toUpperCase()+'\n'+S.items[i].map(it=>{const d=DATA[it.id];return '- '+d.n+' ('+it.min+' min)\n  '+d.L.map(l=>l[1]+': '+l[0]).join('\n  ')}).join('\n'):'').filter(Boolean).join('\n\n');
+ window._doc=doc;window._txt=txt;const dl=document.getElementById('dlg');
+ dl.innerHTML=`<div class="hh" style="background:var(--e);color:var(--ht)"><button class="xz" onclick="document.getElementById('dlg').close()" aria-label="Schließen">×</button><small>Übersicht</small><h2 style="margin:4px 0 0">${esc(S.titel||'Meditations-Session')}</h2></div><div class="b"><div class="warn">${esc(S.datum)} ${esc(S.notiz)} · Gesamt ${g} min</div>${rows.replace(/<h2>/g,'<h4>').replace(/<\/h2>/g,'</h4>')||'<p>Noch keine Übungen gewählt.</p>'}
+ <p style="text-align:right;margin-top:10px"><span class="warn" id="cpok"></span> <button onclick="kopier()">Als Text kopieren</button> <button onclick="fenster()">In neuem Fenster öffnen (Drucken)</button> <button onclick="document.getElementById('dlg').close()">Schließen</button></p></div>`;
+ dl.querySelectorAll('.r').forEach(r=>{r.style.cssText='display:flex;gap:10px;padding:6px 0;border-bottom:1px solid #D9DCD6';const sv=r.querySelector('svg');if(sv)sv.style.cssText='width:160px;flex:none'});dl.showModal()}
+function kopier(){const o=document.getElementById('cpok');try{navigator.clipboard.writeText(window._txt).then(()=>o.textContent='Kopiert ✓',()=>o.textContent='Kopieren nicht erlaubt')}catch(e){o.textContent='Kopieren nicht erlaubt'}}
+function fenster(){const o=document.getElementById('cpok');let w=null;try{w=window.open('','_blank')}catch(e){}if(!w){o.textContent='Neues Fenster wird hier blockiert – bitte „Als Text kopieren“ nutzen.';return}w.document.write(window._doc);w.document.close()}
+
+/* ===== Neue Skizzen ===== */
+Object.assign(SK,{
+ hourglass:()=>floor()+cushion(130,190)+sit(130,190,{hands:'lap'})+pa('M240 40 L340 40 L298 105 L340 170 L240 170 L282 105 Z',K.blue,2.5,'#fff')+tx(352,48,'weit',12,'start')+tx(352,110,'Atem',12,'start')+tx(352,170,'weit',12,'start')+ln(290,70,290,140,2,K.red,'3 3'),
+ kinhin:()=>floor()+[110,200,290].map((x,i)=>stand(x,190,{step:3,c:i==1?'#5A5E6E':K.a,arms:[[x-3,118],[x+3,118]]})).join('')+arr(320,60,370,60,K.blue)+tx(200,40,'langsam, in Reihe',13),
+ candle:()=>floor()+cushion(120,190)+sit(120,190,{hands:'lap',eyes:'open'})+rc(300,110,20,80,'#fff',K.ink,2,2)+ln(310,110,310,100,2)+pa('M310 98 q-10 -14 0 -30 q10 16 0 30 z',K.ink,1.6,K.gold)+ln(135,87,296,90,1.8,K.red,'5 5')+tx(220,76,'ca. 60 cm',12),
+ word:()=>floor()+cushion(200,190)+sit(200,190,{hands:'knee'})+bub(305,55,'„Ruhe“',70)+tx(80,70,'Ruhe … Ruhe …',13,'middle',K.blue),
+ vase:()=>floor()+cushion(120,190)+sit(120,190,{hands:'lap',eyes:'open'})+rc(270,150,90,40,K.mat)+pa('M300 150 q-12 -20 0 -40 h30 q12 20 0 40 z',K.ink,2,K.c)+ln(315,110,300,70,2,'#3E6B34')+ln(315,110,330,64,2,'#3E6B34')+ci(300,66,7,K.g,K.ink,1.6)+ci(332,60,7,K.g,K.ink,1.6)+ln(135,87,296,120,1.8,K.red,'5 5'),
+ first:()=>floor()+cushion(200,190)+sit(200,190,{hands:'knee'})+tx(320,70,'1–3 min',16,'middle',K.blue)+tx(80,70,'Start',16,'middle',K.blue)
+});
+KAT[4].n='Mantra & Konzentration';
+/* ===== Klang-Engine (synthetisch, Web Audio) ===== */
+const SND={ac:null,master:null,loops:{},vol:.6};
+function ac(){if(!SND.ac){SND.ac=new (window.AudioContext||window.webkitAudioContext)();SND.master=SND.ac.createGain();SND.master.gain.value=SND.vol;SND.master.connect(SND.ac.destination)}if(SND.ac.state==='suspended')SND.ac.resume();return SND.ac}
+function noiseBuf(a){const b=a.createBuffer(1,a.sampleRate*3,a.sampleRate),d=b.getChannelData(0);let l=0;for(let i=0;i<d.length;i++){const w=Math.random()*2-1;l=(l+.02*w)/1.02;d[i]=w*.5+l*2}return b}
+function lfo(a,f,depth,target){const o=a.createOscillator(),g=a.createGain();o.frequency.value=f;g.gain.value=depth;o.connect(g).connect(target);o.start();return o}
+const LOOPS={
+ regen:{n:'🌧️ Regen',mk:a=>{const s=a.createBufferSource();s.buffer=noiseBuf(a);s.loop=true;const h=a.createBiquadFilter();h.type='highpass';h.frequency.value=900;const l=a.createBiquadFilter();l.type='lowpass';l.frequency.value=7000;const g=a.createGain();g.gain.value=.18;s.connect(h).connect(l).connect(g);s.start();return{out:g,stop:[s]}}},
+ meer:{n:'🌊 Meer',mk:a=>{const s=a.createBufferSource();s.buffer=noiseBuf(a);s.loop=true;const l=a.createBiquadFilter();l.type='lowpass';l.frequency.value=600;const g=a.createGain();g.gain.value=.25;const o=lfo(a,.09,.22,g.gain);s.connect(l).connect(g);s.start();return{out:g,stop:[s,o]}}},
+ wind:{n:'🍃 Wind',mk:a=>{const s=a.createBufferSource();s.buffer=noiseBuf(a);s.loop=true;const b=a.createBiquadFilter();b.type='bandpass';b.frequency.value=450;b.Q.value=1.2;const o=lfo(a,.07,280,b.frequency);const g=a.createGain();g.gain.value=.35;s.connect(b).connect(g);s.start();return{out:g,stop:[s,o]}}},
+ drone:{n:'🕉️ Klangteppich',mk:a=>{const g=a.createGain();g.gain.value=.07;const l=a.createBiquadFilter();l.type='lowpass';l.frequency.value=900;l.connect(g);const os=[110,110.6,165,220.4].map(f=>{const o=a.createOscillator();o.type=f>200?'sine':'triangle';o.frequency.value=f;o.connect(l);o.start();return o});const t=lfo(a,.05,.03,g.gain);return{out:g,stop:[...os,t]}}}
+};
+function loopToggle(k){const a=ac();if(SND.loops[k]){const L=SND.loops[k];L.out.gain.setTargetAtTime(0,a.currentTime,.4);setTimeout(()=>L.stop.forEach(x=>{try{x.stop()}catch(e){}}),1500);delete SND.loops[k]}else{const L=LOOPS[k].mk(a);const tgt=L.out.gain.value;L.out.gain.value=0;L.out.connect(SND.master);L.out.gain.setTargetAtTime(tgt,a.currentTime,.6);SND.loops[k]=L}klangUI()}
+function setVol(v){SND.vol=+v;if(SND.master)SND.master.gain.value=SND.vol;S.vol=SND.vol;save()}
+function strike(parts,dec){const a=ac(),t0=a.currentTime;parts.forEach(([f,amp])=>{const o=a.createOscillator(),g=a.createGain();o.frequency.value=f;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.35*amp,t0+.015);g.gain.exponentialRampToValueAtTime(.0001,t0+dec);o.connect(g).connect(SND.master);o.start(t0);o.stop(t0+dec+.1)})}
+const BELLS={glocke:{n:'🔔 Glocke',f:()=>strike([[528,1],[1056,.35],[1584,.15]],5)},schale:{n:'🥣 Klangschale',f:()=>strike([[220,.9],[222.5,.6],[593,.45],[597,.3],[1104,.15]],12)},holz:{n:'🪵 Holzblock',f:()=>strike([[880,.7],[1320,.3]],.35)}};
+function glocke(n=1){const b=S.bell||'glocke';if(b==='aus')return;try{for(let k=0;k<n;k++)setTimeout(()=>BELLS[b].f(),k*1600)}catch(e){}}
+function tone(up){try{const a=ac(),t0=a.currentTime,o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.setValueAtTime(up===1?330:up===-1?440:392,t0);if(up)o.frequency.linearRampToValueAtTime(up===1?440:330,t0+.6);g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.12,t0+.05);g.gain.exponentialRampToValueAtTime(.0001,t0+.9);o.connect(g).connect(SND.master);o.start(t0);o.stop(t0+1)}catch(e){}}
+function klang(){const g=document.getElementById('dlg');g.innerHTML=`<div class="hh" style="background:var(--e);color:var(--ht)"><button class="xz" onclick="document.getElementById('dlg').close()" aria-label="Schließen">×</button><small>Klang-Ecke</small><h2 style="margin:4px 0 0">Klänge &amp; Hintergrund</h2></div><div class="b">
+ <h4>Hintergrund (läuft weiter, auch während der Session)</h4><div class="filters" id="kloops"></div>
+ <h4>Einzelklang</h4><div class="filters">${Object.entries(BELLS).map(([k,b])=>`<span class="chip" onclick="BELLS['${k}'].f()">${b.n}</span>`).join('')}</div>
+ <h4>Lautstärke</h4><input type="range" min="0" max="1" step=".05" value="${SND.vol}" oninput="setVol(this.value)" style="width:100%;accent-color:var(--ed)">
+ <h4>Glocke für Session-Übergänge</h4><div class="filters" id="kbell"></div>
+ <div class="warn">Alle Klänge werden direkt im Browser synthetisch erzeugt (keine Aufnahmen, kein Download). Für Musik eignen sich die Versionen „mit Musik“ der TK-Audios in den Karten.</div>
+ <p style="text-align:right"><button onclick="allesAus()">Alle Hintergrundklänge aus</button> <button onclick="document.getElementById('dlg').close()">Schließen</button></p></div>`;g.showModal();klangUI()}
+function klangUI(){const a=document.getElementById('kloops');if(a)a.innerHTML=Object.entries(LOOPS).map(([k,l])=>`<span class="chip ${SND.loops[k]?'on':''}" onclick="loopToggle('${k}')">${l.n}${SND.loops[k]?' · an':''}</span>`).join('');
+ const b=document.getElementById('kbell');if(b)b.innerHTML=[...Object.entries(BELLS).map(([k,x])=>[k,x.n]),['aus','🔕 aus']].map(([k,n])=>`<span class="chip ${(S.bell||'glocke')===k?'on':''}" onclick="S.bell='${k}';save();klangUI()">${n}</span>`).join('');
+ const n=Object.keys(SND.loops).length,kb=document.getElementById('klangB');if(kb)kb.textContent='🎵 Klänge'+(n?' · '+n+' an':'')}
+function allesAus(){Object.keys(SND.loops).forEach(loopToggle)}
+/* ===== Atem-Trainer ===== */
+const BR={0:{p:[['ein',4],['aus',6]],t:'Ruhiges Atmen zum Zählen (Richtwert, eigene Wahl)'},1:{p:[['ein',4],['halten',4],['aus',4],['halten',4]],t:'Box Breathing 4-4-4-4'},2:{p:[['ein',4],['halten',7],['aus',8]],t:'4-7-8 · laut Anleitung vier Atemzüge',max:4},3:{p:[['links ein',4],['halten',2],['rechts aus',4],['rechts ein',4],['halten',2],['links aus',4]],t:'Wechselatmung (Halten kurz, Richtwert)'},4:{p:[['ein',4],['aus',6]],t:'Ruhiges Atmen (Richtwert, eigene Wahl)'},28:{p:[['ein',4],['aus',4]],t:'Atem im Unterbauch (Richtwert)'}};
+const brDir=l=>/ein$/.test(l)?1:/aus$/.test(l)?-1:0;
+function BreathEngine(host,pat,spd,snd,max){let k=-1,left=0,t=null,rounds=0,alive=true;const c=host.querySelector('.bc'),lb=host.querySelector('.bl'),nb=host.querySelector('.bn'),rd=host.querySelector('.br');
+ function next(){if(!alive)return;k=(k+1)%pat.length;if(k===0){rounds++;if(max&&rounds>max){lb.textContent='Fertig';nb.textContent='';c.style.transition='transform 2s';c.style.transform='scale(.75)';return}}const [l,n]=pat[k];const d=brDir(l);left=n;
+  c.style.transition=`transform ${n*spd()}s ease-in-out`;if(d===1)c.style.transform='scale(1)';else if(d===-1)c.style.transform='scale(.5)';
+  lb.textContent=l;nb.textContent=left;if(rd)rd.textContent='Runde '+rounds+(max?' von '+max:'');if(snd())tone(d);tickN()}
+ function tickN(){t=setTimeout(()=>{left--;if(left<=0)next();else{nb.textContent=left;tickN()}},spd()*1000)}
+ c.style.transform='scale(.5)';setTimeout(next,600);
+ return{stop(){alive=false;clearTimeout(t)}}}
+const brHtml=(big)=>`<div style="display:grid;place-items:center;height:${big?240:190}px;position:relative"><i class="bc" style="position:absolute;width:${big?220:170}px;height:${big?220:170}px;border-radius:50%;background:var(--e);border:3px solid var(--ed);transform:scale(.5)"></i><div style="position:relative;text-align:center"><div class="bl" style="font-size:20px;font-weight:700">bereit</div><div class="bn" style="font-size:34px;font-weight:700;font-variant-numeric:tabular-nums"></div></div></div><div class="br warn" style="text-align:center"></div>`;
+let BT=null,BTspd=1,BTsnd=true;
+function atem(i){const d=DATA[i],b=BR[i],g=document.getElementById('dlg');if(BT)BT.stop();
+ g.innerHTML=`<div class="hh" style="background:${hc(d).bg};color:${hc(d).fg}"><button class="xz" onclick="stopBT();document.getElementById('dlg').close()" aria-label="Schließen">×</button><small>🌬️ Atem-Trainer</small><h2 style="margin:4px 0 0">${esc(d.n)}</h2></div><div class="b">
+ <div class="warn" style="text-align:center">${esc(b.t)} · Muster: ${b.p.map(x=>x[0]+' '+x[1]).join(' → ')}</div><div id="bth">${brHtml(true)}</div>
+ <div class="alle" style="justify-content:center;margin-top:8px"><span class="flab" style="margin:0">Tempo</span>${[[1.25,'langsam'],[1,'normal'],[.75,'schneller']].map(([v,n])=>`<span class="chip ${BTspd==v?'on':''}" onclick="BTspd=${v};atem(${i})">${n}</span>`).join('')}<label class="sw"><input type="checkbox" ${BTsnd?'checked':''} onchange="BTsnd=this.checked"><span class="t"></span>Ton</label></div>
+ <div class="sich" style="font-size:13px">Bei Schwindel oder Unwohlsein abbrechen und normal weiteratmen.</div>
+ <p style="text-align:right"><button onclick="zeig(${i})">Zur Beschreibung</button> <button onclick="atem(${i})">↺ Neu starten</button> <button onclick="stopBT();document.getElementById('dlg').close()">Schließen</button></p></div>`;
+ if(!g.open)g.showModal();BT=BreathEngine(document.getElementById('bth'),b.p,()=>BTspd,()=>BTsnd,b.max);ac()}
+function stopBT(){if(BT){BT.stop();BT=null}}
+document.getElementById('dlg').addEventListener('close',stopBT);
+/* ===== Vorlagen ===== */
+const PRE=[
+ {n:'☀️ Morgen · 5 min',it:[[0,1,2],[1,0,3]]},
+ {n:'⏸️ Kurze Pause · 3 min',it:[[1,28,3]]},
+ {n:'🥪 Mittag · 10 min',it:[[0,1,2],[1,5,3],[2,0,5]]},
+ {n:'🌙 Einschlafen · 20 min',it:[[0,2,2],[1,27,13],[2,15,5]]},
+ {n:'💗 Mitgefühl · 20 min',it:[[0,0,3],[1,15,12],[2,16,5]]},
+ {n:'🤫 30 min Stille',it:[[0,0,5],[1,23,20],[2,13,5]]},
+ {n:'⛩️ Zen · 45 min',it:[[0,22,20],[1,29,5],[2,22,20]]}];
+function ladeItems(it,titel){S.items=PH.map(()=>[]);it.forEach(([p,id,m])=>S.items[p].push({id,min:m}));S.titel=titel;save();zeichne();const m=document.getElementById('vmsg');if(m){m.textContent='„'+titel+'“ geladen ✓';setTimeout(()=>m.textContent='',2500)}}
+function vorlagenUI(){document.getElementById('vorl').innerHTML=PRE.map((v,i)=>`<span class="chip" onclick="ladeItems(PRE[${i}].it,PRE[${i}].n.replace(/^\\S+\\s/,''))">${esc(v.n)}</span>`).join('')}
+/* ===== Tagebuch ===== */
+let J=[];try{J=JSON.parse(localStorage.getItem('med_journal_v1'))||[]}catch(e){}
+const saveJ=()=>{try{localStorage.setItem('med_journal_v1',JSON.stringify(J))}catch(e){}};
+const heute=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const dPlus=(s,n)=>{const [y,m,d]=s.split('-').map(Number);const x=new Date(y,m-1,d+n);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
+function streak(){const tage=new Set(J.map(e=>e.d));let t=heute();if(!tage.has(t))t=dPlus(t,-1);let n=0;while(tage.has(t)){n++;t=dPlus(t,-1)}return n}
+function addJ(e){J.push(Object.assign({ts:Date.now()},e));J.sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:b.ts-a.ts);saveJ();kopfStats()}
+const MOOD=['😣','😕','😐','🙂','😌'];
+function tagebuch(){const g=document.getElementById('dlg'),tot=J.reduce((a,e)=>a+(+e.min||0),0);
+ const w=[...Array(7)].map((_,i)=>{const d=dPlus(heute(),i-6);return[d,J.filter(e=>e.d===d).reduce((a,e)=>a+(+e.min||0),0)]}),mx=Math.max(10,...w.map(x=>x[1]));
+ const wt=['So','Mo','Di','Mi','Do','Fr','Sa'];
+ g.innerHTML=`<div class="hh" style="background:var(--e);color:var(--ht)"><button class="xz" onclick="document.getElementById('dlg').close()" aria-label="Schließen">×</button><small>Praxis-Tagebuch</small><h2 style="margin:4px 0 0">🔥 ${streak()} ${streak()===1?'Tag':'Tage'} in Folge</h2></div><div class="b">
+ <div class="steck" style="margin:0 0 10px"><div><b>Serie</b><span style="font-size:22px;font-weight:700">${streak()}</span> Tage</div><div><b>Sessions</b><span style="font-size:22px;font-weight:700">${J.length}</span></div><div><b>Minuten gesamt</b><span style="font-size:22px;font-weight:700">${tot}</span></div></div>
+ <h4>Letzte 7 Tage</h4><div style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px;align-items:end;height:110px">${w.map(([d,m])=>{const [y,mo,da]=d.split('-').map(Number);return `<div style="text-align:center;font-size:11px"><div style="font-weight:600">${m||''}</div><div style="height:${Math.round(70*m/mx)}px;background:var(--ed);border-radius:4px 4px 0 0;min-height:${m?4:0}px"></div><div style="border-top:1px solid var(--linie)">${wt[new Date(y,mo-1,da).getDay()]}</div></div>`}).join('')}</div>
+ <h4>Eintrag hinzufügen</h4><div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center"><input id="jd" type="date" value="${heute()}" style="font:inherit;padding:5px;border:1px solid var(--linie);border-radius:6px"><input id="jm" type="number" min="1" value="10" style="width:70px;font:inherit;padding:5px;border:1px solid var(--linie);border-radius:6px"> min <select id="jt">${DATA.map(d=>`<option value="${d.i}">${esc(d.n)}</option>`).join('')}</select><span id="jmo">${MOOD.map((m,i)=>`<span class="chip" data-m="${i}" onclick="document.querySelectorAll('#jmo .chip').forEach(c=>c.classList.toggle('on',c===this))">${m}</span>`).join('')}</span></div>
+ <input id="jn" placeholder="Notiz (optional): Wie war es?" style="width:100%;font:inherit;padding:6px 8px;border:1px solid var(--linie);border-radius:6px;margin-top:6px"><p style="text-align:right;margin:6px 0"><button class="p" onclick="jNeu()">Speichern</button></p>
+ <h4>Einträge</h4>${J.length?J.map((e,i)=>`<div class="it"><span style="width:84px">${esc(e.d.split('-').reverse().join('.'))}</span><span class="nm" style="cursor:default">${e.mood!=null?MOOD[e.mood]+' ':''}<b>${esc(e.t)}</b> · ${+e.min} min${e.note?'<br><span class="warn">'+esc(e.note)+'</span>':''}</span><button onclick="J.splice(${i},1);saveJ();kopfStats();tagebuch()" title="Löschen">✕</button></div>`).join(''):'<div class="warn">Noch keine Einträge. Nach einer Session wird automatisch ein Eintrag angelegt.</div>'}
+ <div class="warn">Das Tagebuch wird nur in diesem Browser auf diesem Gerät gespeichert.</div>
+ <p style="text-align:right"><button onclick="jExport()">Als Text kopieren</button> <button onclick="document.getElementById('dlg').close()">Schließen</button> <span class="warn" id="jok"></span></p></div>`;if(!g.open)g.showModal()}
+function jNeu(){const m=document.querySelector('#jmo .chip.on');addJ({d:document.getElementById('jd').value||heute(),min:Math.max(1,+document.getElementById('jm').value||1),t:DATA[+document.getElementById('jt').value].n,note:document.getElementById('jn').value.trim(),mood:m?+m.dataset.m:null});tagebuch()}
+function jExport(){const t=J.map(e=>`${e.d}\t${e.min} min\t${e.t}${e.mood!=null?'\t'+MOOD[e.mood]:''}${e.note?'\t'+e.note:''}`).join('\n');const o=document.getElementById('jok');try{navigator.clipboard.writeText(t).then(()=>o.textContent='Kopiert ✓',()=>o.textContent='Kopieren nicht erlaubt')}catch(e){o.textContent='Kopieren nicht erlaubt'}}
+function kopfStats(){const b=document.getElementById('tbB');if(b)b.textContent='📓 Tagebuch'+(streak()?' · 🔥'+streak():'')}
+/* ===== 8-Wochen-Lernpfad ===== */
+const PFAD=[
+ {t:'Ankommen',f:'Täglich kurz üben, den Atem als Anker kennenlernen.',it:[[0,33,3],[1,0,5],[2,5,3]]},
+ {t:'Den Körper spüren',f:'Body Scan im Liegen; wer im Liegen einschläft, nimmt PMR oder sitzt.',it:[[0,1,2],[1,6,25]]},
+ {t:'Achtsamkeit im Alltag',f:'Kurze Übungen über den Tag verteilen, eine Mahlzeit achtsam essen.',it:[[0,28,3],[1,8,8],[2,1,3]]},
+ {t:'Bewegung',f:'Achtsamkeit in Bewegung: Gehen und sanftes Yoga.',it:[[0,13,10],[1,14,20]]},
+ {t:'Gedanken und Gefühle',f:'Verschiedene Anker nutzen und sich Schwierigem behutsam zuwenden.',it:[[0,9,12],[1,19,10],[2,16,5]]},
+ {t:'Mitgefühl',f:'Wohlwollen für sich und andere kultivieren.',it:[[0,0,5],[1,15,15],[2,16,5]]},
+ {t:'Länger in Stille',f:'Eine längere Sitzmeditation, langsam weniger Anleitung.',it:[[0,1,2],[1,10,30],[2,13,5]]},
+ {t:'Eigene Praxis',f:'Ohne Stimme üben, nur mit Glocke. Danach: Techniken aus Stufe 3 erkunden.',it:[[0,0,5],[1,23,20],[2,13,10]]}];
+function pfad(){const g=document.getElementById('dlg'),done=S.pfad||[];
+ g.innerHTML=`<div class="hh" style="background:var(--e);color:var(--ht)"><button class="xz" onclick="document.getElementById('dlg').close()" aria-label="Schließen">×</button><small>Lernpfad · ${done.length} von 8 Wochen erledigt</small><h2 style="margin:4px 0 0">8 Wochen: vom Einsteiger zur eigenen Praxis</h2></div><div class="b">
+ <div class="fbar" style="display:flex;height:9px;border-radius:5px;overflow:hidden;border:1px solid var(--linie);margin-bottom:8px">${PFAD.map((_,i)=>`<i style="flex:1;background:${done.includes(i)?'var(--ed)':'var(--fakt)'};border-right:1px solid #fff"></i>`).join('')}</div>
+ <p class="warn" style="margin:0 0 6px">Eigener Vorschlag dieser App, angelehnt an den Aufbau von 8-Wochen-Achtsamkeitskursen. Kein offizieller Kurs. Für den kompletten kostenlosen MBSR-Kurs siehe ${lnk('https://palousemindfulness.com/MBSR/','Palouse Mindfulness')}.</p>
+ ${PFAD.map((w,i)=>{const m=w.it.reduce((a,x)=>a+x[2],0);return `<div class="ph" style="border-top-color:${done.includes(i)?'var(--ed)':'var(--linie)'}"><h3><span>Woche ${i+1} · ${esc(w.t)}</span><span class="warn" style="margin:0">${m} min täglich</span></h3><p style="font-size:14px">${esc(w.f)}</p><div style="font-size:13px;margin:4px 0">${w.it.map(([p,id,mn])=>`<span class="tag" style="cursor:pointer;margin:2px" onclick="zeig(${id})">${PH[p]}: ${esc(DATA[id].n)} · ${mn} min</span>`).join(' ')}</div><div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><button onclick="ladeItems(PFAD[${i}].it,'Woche ${i+1}: '+PFAD[${i}].t);document.getElementById('dlg').close()">Als Session laden</button><label class="sw" style="font-weight:400"><input type="checkbox" ${done.includes(i)?'checked':''} onchange="pfadDone(${i},this.checked)"><span class="t"></span>erledigt</label></div></div>`}).join('')}
+ <p style="text-align:right"><button onclick="document.getElementById('dlg').close()">Schließen</button></p></div>`;if(!g.open)g.showModal()}
+function pfadDone(i,on){const s=new Set(S.pfad||[]);on?s.add(i):s.delete(i);S.pfad=[...s].sort();save();pfad()}
+/* ===== Session-Timer ===== */
+let T=null;
+function startT(){const Q=[];S.items.forEach((a,p)=>a.forEach(it=>{if(it.min>0)Q.push({p,id:it.id,s:it.min*60})}));
+ if(!Q.length){const g=document.getElementById('tim');g.innerHTML=`<div class="hh" style="background:var(--e);color:var(--ht)"><small>Session</small><h2 style="margin:4px 0 0">Noch leer</h2></div><div class="b"><p>Bitte zuerst Meditationen in die Phasen legen oder eine Vorlage laden.</p><div class="ctl"><button onclick="document.getElementById('tim').close()">OK</button></div></div>`;g.showModal();return}
+ ac();T={Q,k:0,rest:Q[0].s,run:true,iv:null,done:0,be:null};glocke(1);itemT();T.iv=setInterval(tick,1000);document.getElementById('tim').showModal()}
+function tick(){if(!T||!T.run)return;T.rest--;T.done++;if(T.rest<=0){T.k++;if(T.k>=T.Q.length){glocke(3);endT(true);return}T.rest=T.Q[T.k].s;glocke(1);itemT()}else updT()}
+const mmss=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+function itemT(){const g=document.getElementById('tim'),c=T.Q[T.k],d=DATA[c.id],nx=T.Q[T.k+1];if(T.be){T.be.stop();T.be=null}
+ g.innerHTML=`<div class="hh" style="background:var(--e);color:var(--ht)"><small>${PH[c.p]} · ${T.k+1} von ${T.Q.length}</small><h2 style="margin:4px 0 0">${esc(d.n)}</h2></div><div class="b">
+ ${BR[c.id]?`<div id="tbr">${brHtml(false)}</div>`:`<div style="max-width:300px;margin:0 auto">${SVG(SK[d.sk]())}</div>`}
+ <div class="big" id="tt">${mmss(T.rest)}</div><div class="bar"><i id="tb"></i></div>
+ <div class="nx">${nx?'Als Nächstes: '+esc(DATA[nx.id].n)+' ('+Math.round(nx.s/60)+' min)':'Danach: Abschlussglocke'}</div>
+ <div class="ctl"><button id="tp" onclick="pauseT()">⏸ Pause</button><button onclick="skipT()">⏭ Weiter</button><button onclick="endT(false)">⏹ Beenden</button><button id="klangB2" onclick="klang()">🎵 Klänge</button></div>
+ <div class="warn" style="text-align:center">${d.art.includes('g')?'Geführt: Audio über die Links in den Details parallel abspielen.':'Ungeführt: in Stille üben, die Glocke markiert den Übergang.'}</div></div>`;
+ if(BR[c.id])T.be=BreathEngine(document.getElementById('tbr'),BR[c.id].p,()=>1,()=>false,BR[c.id].max);updT()}
+function updT(){const c=T.Q[T.k];document.getElementById('tt').textContent=mmss(T.rest);document.getElementById('tb').style.width=(100*(1-T.rest/c.s))+'%'}
+function pauseT(){T.run=!T.run;document.getElementById('tp').textContent=T.run?'⏸ Pause':'▶ Weiter'}
+function skipT(){T.rest=1;tick()}
+function endT(fertig){if(!T)return;clearInterval(T.iv);if(T.be)T.be.stop();const min=Math.round(T.done/60),titel=S.titel||'Session',items=[...new Set(T.Q.slice(0,fertig?T.Q.length:T.k+1).map(q=>DATA[q.id].n))].join(', ');T=null;
+ if(min>=1)addJ({d:heute(),min,t:titel+': '+items,note:'',mood:null});
+ const g=document.getElementById('tim');g.innerHTML=`<div class="hh" style="background:var(--e);color:var(--ht)"><small>Session</small><h2 style="margin:4px 0 0">${fertig?'Fertig 🙏':'Beendet'}</h2></div><div class="b"><p style="text-align:center">${min>=1?`${min} min ins Tagebuch eingetragen · 🔥 ${streak()} ${streak()===1?'Tag':'Tage'} in Folge`:'Unter einer Minute, daher kein Tagebuch-Eintrag.'}</p><p style="text-align:center" class="warn">Einen Moment nachspüren, bevor es weitergeht.</p><div class="ctl"><button onclick="document.getElementById('tim').close();tagebuch()">📓 Tagebuch öffnen</button><button onclick="document.getElementById('tim').close()">Schließen</button></div></div>`;if(!g.open)g.showModal()}
+document.getElementById('tim').addEventListener('cancel',e=>{if(T){e.preventDefault();endT(false)}});
+if(S.vol!=null)SND.vol=S.vol;
+
+kopf();chips();liste();zeichne();vorlagenUI();kopfStats();klangUI();
+</script></body></html>
