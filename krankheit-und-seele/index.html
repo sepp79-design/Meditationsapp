@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Krankheit & Seele · Übersicht</title>
+<meta name="claude:search" content="Interaktive Übersicht zu Krankheiten und ihren vermuteten seelischen, geistigen und spirituellen Ursachen. Karten pro Krankheitsbild mit Forschungsstand (Studien, Leitlinien), ganzheitlichen Deutungen aus der Ratgeberliteratur und TCM-Sicht, jeweils mit Quellenlinks. Filter nach Körpersystem und Belegstärke, Suche, Ansätze und Autoren, Kritik und vollständige Quellenliste.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600;7..72,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#FBFAFD,#14121F);--ink:light-dark(#22203A,#ECEAF6);--mut:light-dark(#5E5B78,#A9A6C2);
+--hd:light-dark(#2E2A4F,#1E1A36);--hdi:#F3F0FF;--lil:light-dark(#ECE8F7,#26223D);--card:light-dark(#fff,#1C1930);--line:light-dark(#DAD5EA,#3A3556);
+--acc:light-dark(#D9604A,#F08A73);
+--e1:light-dark(#1F7A6B,#5CC9B5);--e2:light-dark(#3A64B0,#86A8EE);--e3:light-dark(#B5472F,#F08A73);--e4:light-dark(#7A6F9C,#B8AEDB)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3","Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Literata,Georgia,serif;line-height:1.1;margin:0}
+a{color:var(--e2)}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+header{background:var(--hd);color:var(--hdi);padding:22px 20px 0}
+.in{max-width:1240px;margin:0 auto}
+header h1{font-size:clamp(30px,5vw,46px);max-width:20ch}
+header p.lead{max-width:68ch;margin:10px 0 16px;color:#D9D4F0;font-size:17px}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:0 0 18px}
+.kpi div{background:#ffffff14;border-radius:10px;padding:10px 12px;font-size:14px;color:#E4E0F7}
+.kpi b{display:block;font-size:26px;font-family:Literata,serif;color:#fff}
+nav.tabs{display:flex;gap:4px;overflow-x:auto}
+nav.tabs button{flex:none;border:0;background:transparent;color:#CFC9EE;font:600 15px "Source Sans 3",sans-serif;padding:12px 14px;border-radius:10px 10px 0 0;cursor:pointer;min-height:44px}
+nav.tabs button.on{background:var(--bg);color:var(--ink)}
+main{max-width:1240px;margin:0 auto;padding:18px 16px 40px}
+.warnbox{background:var(--lil);border-left:5px solid var(--acc);border-radius:8px;padding:10px 14px;margin:0 0 16px;font-size:15px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.tools input{flex:1 1 260px;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);min-height:44px}
+button.b{font:inherit;font-size:15px;border:1px solid var(--ink);background:var(--card);color:var(--ink);border-radius:8px;padding:8px 14px;cursor:pointer;min-height:44px}
+.flab{font-size:13px;color:var(--mut);margin:8px 0 4px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:inherit;font-size:14px;padding:6px 12px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:36px}
+.chip.on{background:var(--hd);color:#fff;border-color:var(--hd)}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.d1{background:var(--e1)}.d2{background:var(--e2)}.d3{background:var(--e3)}.d4{background:var(--e4)}
+.cnt{font-size:14px;color:var(--mut);margin:10px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:6px;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.c:hover{border-color:var(--mut)}
+.c small{font-size:13px;color:var(--mut)}
+.c h3{font-size:20px}
+.c p{margin:0;font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:auto;padding-top:6px}
+.tag{font-size:13px;padding:2px 8px;border-radius:10px;background:var(--lil)}
+.ev{font-size:13px;font-weight:600}
+dialog{border:0;border-radius:14px;padding:0;max-width:820px;width:94vw;max-height:92dvh;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:#0008}
+.dh{background:var(--hd);color:#fff;padding:16px 64px 14px 18px;position:sticky;top:0}
+.dh small{color:#D9D4F0;font-size:13px}
+.dh h2{font-size:28px;margin-top:2px}
+.x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:2px solid #fff;background:transparent;color:#fff;font:700 22px/1 sans-serif;cursor:pointer}
+.db{padding:6px 18px 18px}
+.sec{border-top:1px solid var(--line);padding-top:10px;margin-top:12px}
+.sec h4{margin:0 0 6px;font-size:15px;display:flex;align-items:center;gap:6px}
+.it{margin:6px 0 10px}
+.it p{margin:2px 0}
+.src{font-size:14px;color:var(--mut)}
+.src a{word-break:break-word}
+.lbl{display:inline-block;font-size:12px;font-weight:700;padding:1px 7px;border-radius:8px;color:#fff;margin-right:4px}
+.l-w{background:var(--e1)}.l-d{background:var(--e4)}.l-t{background:#8A6A3A}.l-k{background:var(--e3)}
+blockquote{margin:4px 0;padding:4px 10px;border-left:3px solid var(--e4);font-style:italic}
+.pane{display:none}.pane.on{display:block}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.box h3{font-size:21px;margin-bottom:4px}
+.box .meta{font-size:13px;color:var(--mut);margin-bottom:6px}
+.box ul{margin:6px 0 6px 18px;padding:0}.box li{margin:3px 0}
+h2.sh{font-size:30px;margin:6px 0 4px}
+p.sub{color:var(--mut);margin:0 0 14px;max-width:75ch}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+th{background:var(--lil)}
+.scale{display:grid;gap:6px;margin:8px 0}
+.scale div{display:flex;gap:8px;align-items:flex-start;font-size:15px}
+ol.ql{padding-left:22px}ol.ql li{margin:6px 0}
+footer{max-width:1240px;margin:0 auto;padding:0 16px 30px;font-size:13px;color:var(--mut)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head><body>
+<header><div class="in">
+<h1>Die Psyche wirkt mit, ist aber selten die alleinige Ursache</h1>
+<p class="lead">Übersicht über Krankheiten und ihre seelischen, geistigen und spirituellen Erklärungen. Zu jedem Krankheitsbild steht getrennt, was Studien zeigen, wie ganzheitliche Autoren es deuten und was die TCM sagt. Jede Aussage ist mit ihrer Quelle verlinkt.</p>
+<div class="kpi" id="kpi"></div>
+<nav class="tabs" id="tabs">
+<button data-p="krank" class="on">Krankheitsbilder</button>
+<button data-p="ansatz">Ansätze & Autoren</button>
+<button data-p="forsch">Forschung & Wirkwege</button>
+<button data-p="kritik">Kritik & Warnungen</button>
+<button data-p="quellen">Alle Quellen</button>
+</nav></div></header>
+
+<main>
+<section class="pane on" id="krank">
+<div class="warnbox"><b>Wichtig:</b> Diese Übersicht ersetzt keine ärztliche Abklärung. Deutungen aus der Ratgeberliteratur sind Glaubens- und Deutungssysteme, keine belegten Ursachen. Wer eine Behandlung wegen einer solchen Deutung aufschiebt, kann sich ernsthaft schaden (siehe „Kritik & Warnungen“).</div>
+<div class="tools"><input type="search" id="q" placeholder="Suchen: Krankheit, Organ, Autor, Stichwort" aria-label="Suchen"><button class="b" id="reset">Filter zurücksetzen</button></div>
+<div class="flab">Körpersystem</div><div class="chips" id="fsys"></div>
+<div class="flab">Belegstärke des seelischen Zusammenhangs</div><div class="chips" id="fev"></div>
+<div class="cnt" id="cnt"></div>
+<div class="grid" id="grid"></div>
+</section>
+
+<section class="pane" id="ansatz">
+<h2 class="sh">Ansätze und Autoren</h2>
+<p class="sub">Von der wissenschaftlichen Psychosomatik bis zur spirituellen Ratgeberliteratur. Die Einordnung in der Kopfzeile jeder Karte zeigt, ob der Ansatz auf Studien beruht oder auf Deutung.</p>
+<div class="cols" id="ansList"></div>
+<h2 class="sh" style="margin-top:26px">TCM: Fünf Emotionen und Organe</h2>
+<p class="sub">Zuordnung nach der Fünf-Elemente-Lehre, wie sie Ye et al. (2019) in einem Übersichtsartikel beschreiben. Es ist ein traditionelles Erklärungsmodell, kein anatomischer Befund.</p>
+<table class="stack"><thead><tr><th>Organ</th><th>Zugeordnete Emotion</th><th>Gegenspieler (dämpft sie)</th></tr></thead><tbody id="tcm"></tbody></table>
+<p class="src">Quelle: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6447656" target="_blank" rel="noopener">Ye J. et al.: An East Meets West Approach to the Understanding of Emotion Dysregulation in Depression. Front Psychol 2019;10:574</a>. „Sehnsucht“ übersetzt den Begriff „missing“ aus dem Artikel.</p>
+</section>
+
+<section class="pane" id="forsch">
+<h2 class="sh">Was die Forschung belegt</h2>
+<p class="sub">Die Medizin kennt viele echte Verbindungen zwischen Psyche und Körper. Sie laufen über Stresshormone, Nervensystem, Immunsystem und Verhalten, nicht über eine symbolische Bedeutung einzelner Organe.</p>
+<div class="cols" id="forList"></div>
+<h2 class="sh" style="margin-top:26px">So sind die Belegstufen gemeint</h2>
+<div class="scale" id="scale"></div>
+</section>
+
+<section class="pane" id="kritik">
+<h2 class="sh">Kritik und Warnungen</h2>
+<p class="sub">Wo seelische Deutungen an Grenzen stoßen oder gefährlich werden.</p>
+<div class="cols" id="kriList"></div>
+</section>
+
+<section class="pane" id="quellen">
+<h2 class="sh">Alle Quellen</h2>
+<p class="sub">Alle Links, die in dieser Übersicht verwendet werden. Bei Büchern ist die Verlagsseite oder die offizielle Leseprobe verlinkt.</p>
+<ol class="ql" id="qList"></ol>
+</section>
+</main>
+<footer>Stand der Recherche: 18.12.2026. Nur Aussagen aufgenommen, die in der verlinkten Quelle nachgeprüft wurden. Wo zu einem Krankheitsbild keine Deutung oder Studie gefunden wurde, steht das so dabei.</footer>
+<dialog id="dlg"></dialog>
+
+<script>
+{
+const S={
+ hay:{t:'Louise Hay: Heal Your Body (Hay House, Erstausgabe 1976), Verlagsseite',u:'https://www.hayhouse.com/heal-your-body'},
+ haywp:{t:'Wikipedia: Louise Hay',u:'https://en.wikipedia.org/wiki/Louise_Hay'},
+ kaw:{t:'Dethlefsen & Dahlke: Krankheit als Weg, offizielle Leseprobe (Goldmann)',u:'https://prestelpublishing.penguinrandomhouse.de/leseprobe/Krankheit-als-Weg/leseprobe_9783442175765.pdf'},
+ kas:{t:'Ruediger Dahlke: Krankheit als Symbol, offizielle Leseprobe (C. Bertelsmann)',u:'https://prestelpublishing.penguinrandomhouse.de/leseprobe/Krankheit-als-Symbol/leseprobe_9783570105214.pdf'},
+ kas2:{t:'Ruediger Dahlke: Krankheit als Symbol, Leseprobe bei Lesejury',u:'https://lesejury.de/media/samples/655/9783570122655_leseprobe.pdf'},
+ herz:{t:'Ruediger Dahlke: Herz(ens)probleme, offizielle Leseprobe (Goldmann)',u:'https://prestelpublishing.penguinrandomhouse.de/leseprobe/Herz-ens-probleme/leseprobe_9783442219520.pdf'},
+ dahwp:{t:'Wikipedia: Ruediger Dahlke',u:'https://en.wikipedia.org/wiki/Ruediger_Dahlke'},
+ bour:{t:'Lise Bourbeau: Dein Körper sagt: Liebe dich!, offizielle Leseprobe',u:'https://prestelpublishing.penguinrandomhouse.de/leseprobe/Dein-Koerper-sagt-Liebe-dich/leseprobe_9783424154665.pdf'},
+ mate:{t:'Gabor Maté: When the Body Says No, Verlagsseite (Penguin UK)',u:'https://www.penguin.co.uk/books/436757/when-the-body-says-no-by-gabor-mate/9781785042225'},
+ hamer:{t:'Wikipedia: Ryke Geerd Hamer',u:'https://de.wikipedia.org/wiki/Ryke_Geerd_Hamer'},
+ aok:{t:'AOK-Magazin: Germanische Neue Medizin & Co., Irrtümer und Gefahren bei Krebs',u:'https://www.aok.de/pk/magazin/koerper-psyche/krebs/germanische-neue-medizin-co-irrtuemer-und-gefahren-bei-krebs/'},
+ sontag:{t:'Wikipedia: Susan Sontag, Illness as Metaphor (1978)',u:'https://en.wikipedia.org/wiki/Illness_as_Metaphor'},
+ holy:{t:'DocCheck Flexikon: Holy Seven (Franz Alexander)',u:'https://flexikon.doccheck.com/de/Holy_Seven'},
+ engel:{t:'Engel GL: The need for a new medical model. Science 1977',u:'https://pubmed.ncbi.nlm.nih.gov/847460/'},
+ uex:{t:'Deutsches Ärzteblatt: Thure von Uexküll, Nestor der Psychosomatik (2004)',u:'https://www.aerzteblatt.de/archiv/thure-von-uexkuell-nestor-der-psychosomatik-f7d83373-d86e-4e5e-8623-163170a87a60'},
+ tcm:{t:'Ye J. et al.: East Meets West Approach to Emotion Dysregulation in Depression. Front Psychol 2019',u:'https://pmc.ncbi.nlm.nih.gov/articles/PMC6447656'},
+ koenig:{t:'Koenig HG: Religion, Spirituality, and Health: The Research and Clinical Implications. ISRN Psychiatry 2012',u:'https://pmc.ncbi.nlm.nih.gov/articles/PMC3671693'},
+ placebo:{t:'Weimer K, Colloca L, Enck P: Placebo effects in psychiatry: mediators and moderators. Lancet Psychiatry 2015',u:'https://pmc.ncbi.nlm.nih.gov/articles/PMC4370177'},
+ ace:{t:'CDC-Pressemitteilung 1998: Adverse Childhood Experiences (ACE) Study',u:'https://www.cdc.gov/media/pressrel/r980514.htm'},
+ acepm:{t:'Felitti VJ et al.: ACE Study. Am J Prev Med 1998',u:'https://pubmed.ncbi.nlm.nih.gov/9635069/'},
+ liu:{t:'Liu MY et al.: Association between psychosocial stress and hypertension: systematic review and meta-analysis. Neurol Res 2017',u:'https://pubmed.ncbi.nlm.nih.gov/28415916/'},
+ inter:{t:'Rosengren A et al.: INTERHEART, psychosoziale Risikofaktoren und Herzinfarkt in 52 Ländern. Lancet 2004',u:'https://www.bib.irb.hr/182525'},
+ interpm:{t:'INTERHEART-Psychosozial (PubMed-Eintrag)',u:'https://pubmed.ncbi.nlm.nih.gov/15364185/'},
+ lich:{t:'Lichtman JH et al.: Depression als Risikofaktor für schlechte Prognose nach akutem Koronarsyndrom. AHA Scientific Statement 2014',u:'https://pubmed.ncbi.nlm.nih.gov/24566200/'},
+ steptoe:{t:'Steptoe A, Kivimäki M: Stress and cardiovascular disease. Nat Rev Cardiol 2012',u:'https://www.nature.com/articles/nrcardio.2012.45'},
+ templin:{t:'Templin C et al.: Clinical Features and Outcomes of Takotsubo (Stress) Cardiomyopathy. NEJM 2015',u:'https://publications.goettingen-research-online.de/bitstream/2/1545/2/nejmoa1406761.pdf'},
+ nobel:{t:'Nobelpreis Medizin 2005: Pressemitteilung (Helicobacter pylori)',u:'https://www.nobelprize.org/prizes/medicine/2005/press-release/'},
+ rds:{t:'DGVS: S3-Leitlinie Reizdarmsyndrom (AWMF 021-016), Version 2.0',u:'https://www.dgvs.de/leitlinien/unterer-gi-trakt/reizdarmsyndrom/?digital=1'},
+ ced:{t:'Belei O et al.: The Interaction between Stress and Inflammatory Bowel Disease. J Clin Med 2024',u:'https://pmc.ncbi.nlm.nih.gov/articles/PMC10932475/'},
+ asthma:{t:'Chen E, Miller GE: Stress and Inflammation in Exacerbations of Asthma. Brain Behav Immun 2007',u:'https://pmc.ncbi.nlm.nih.gov/articles/PMC2077080'},
+ ad:{t:'Suárez AL et al.: Psychoneuroimmunology of Psychological Stress and Atopic Dermatitis. Acta Derm Venereol 2012',u:'https://pmc.ncbi.nlm.nih.gov/articles/PMC3704139'},
+ pso:{t:'Snast I et al.: Psychological stress and psoriasis: systematic review and meta-analysis. Br J Dermatol 2018',u:'https://cris.bgu.ac.il/en/publications/psychological-stress-and-psoriasis-a-systematic-review-and-meta-a-2/'},
+ nvl:{t:'Nationale VersorgungsLeitlinie Kreuzschmerz: Patientenblatt Psychosoziale Faktoren',u:'https://www.nvl-programm.de/medien/kreuzschmerz/pdf/ks-2aufl-pi-psychosoziale-faktoren.pdf'},
+ mig:{t:'Stubberud A et al.: Is there a causal relationship between stress and migraine? J Headache Pain 2021',u:'https://pmc.ncbi.nlm.nih.gov/articles/PMC8685490/'},
+ fibro:{t:'Kaleycheva N et al.: Role of lifetime stressors in adult fibromyalgia: meta-analysis. Psychol Med 2021',u:'https://www.cambridge.org/core/journals/psychological-medicine/article/role-of-lifetime-stressors-in-adult-fibromyalgia-systematic-review-and-metaanalysis-of-casecontrol-studies/5329C49CDEF274DD931A544514EC4E8A'},
+ tinn:{t:'Meijers SM et al.: Correlation Between Chronic Tinnitus Distress and Symptoms of Depression. Front Neurol 2022',u:'https://pmc.ncbi.nlm.nih.gov/articles/PMC9108431/'},
+ dowl:{t:'Dowlati Y et al.: A meta-analysis of cytokines in major depression. Biol Psychiatry 2010',u:'https://pubmed.ncbi.nlm.nih.gov/20015486/'},
+ hann:{t:'Hannestad J et al.: Effect of antidepressant treatment on inflammatory cytokines. Neuropsychopharmacology 2011',u:'https://pmc.ncbi.nlm.nih.gov/articles/PMC3194072'},
+ mezuk:{t:'Mezuk B et al.: Depression and type 2 diabetes over the lifespan: a meta-analysis. Diabetes Care 2008',u:'https://pmc.ncbi.nlm.nih.gov/articles/PMC2584200'},
+ chida:{t:'Chida Y, Hamer M, Wardle J, Steptoe A: Do stress-related psychosocial factors contribute to cancer incidence and survival? Nat Clin Pract Oncol 2008',u:'https://pubmed.ncbi.nlm.nih.gov/18493231/'},
+ jokela:{t:'Jokela M et al.: Is personality associated with cancer incidence and mortality? Br J Cancer 2014',u:'https://www.nature.com/articles/bjc201458'},
+ nakaya:{t:'Nakaya N et al.: Personality and cancer survival: the Miyagi cohort study. Br J Cancer 2005',u:'https://pmc.ncbi.nlm.nih.gov/articles/PMC2361779'},
+ cohen:{t:'Cohen S, Tyrrell DA, Smith AP: Psychological stress and susceptibility to the common cold. NEJM 1991',u:'https://pubmed.ncbi.nlm.nih.gov/1713648/'},
+ kg:{t:'Kiecolt-Glaser JK et al.: Slowing of wound healing by psychological stress. Lancet 1995',u:'https://pubmed.ncbi.nlm.nih.gov/7475659/'},
+ song:{t:'Song H et al.: Association of Stress-Related Disorders With Subsequent Autoimmune Disease. JAMA 2018',u:'https://pmc.ncbi.nlm.nih.gov/articles/PMC6583688'},
+ graves:{t:'Wang J et al.: Impact of stress on the onset and therapy of Graves’ disease: meta-analysis. BMC Endocr Disord 2023',u:'https://pmc.ncbi.nlm.nih.gov/articles/PMC10496195'},
+ mohr:{t:'Mohr DC et al.: Stressful life events and exacerbation in multiple sclerosis: a meta-analysis. BMJ 2004',u:'https://pmc.ncbi.nlm.nih.gov/articles/PMC381319'},
+ hsv:{t:'Yan C et al.: Stress increases the susceptibility to primary and recurrent HSV-1 infections. Acta Pharm Sin B 2020',u:'https://pmc.ncbi.nlm.nih.gov/articles/PMC7049575'}
+};
+const L=k=>{const s=S[k];return s?`<a href="${s.u}" target="_blank" rel="noopener">${s.t}</a>`:''};
+const Q=ks=>'<div class="src">Quelle: '+ks.map(L).join(' · ')+'</div>';
+
+const EV={1:['Gut belegt','Mehrere Studien oder Leitlinien zeigen einen echten Zusammenhang zwischen Psyche/Stress und Entstehung oder Verlauf. „Zusammenhang“ heißt nicht „alleinige Ursache“.'],
+2:['Hinweise','Es gibt Studien mit Zusammenhang, aber sie sind klein, rückblickend oder uneinheitlich.'],
+3:['Schwach oder widerlegt','Gute Studien finden keinen oder nur einen sehr schwachen Zusammenhang, oder eine frühere psychische Erklärung wurde durch eine körperliche Ursache ersetzt.'],
+4:['Nur Deutung','Es wurde nur eine ganzheitliche oder spirituelle Deutung gefunden, keine Studie dazu.']};
+
+/* w = Wissenschaft, d = ganzheitliche Deutung, t = TCM; jede Aussage mit Quell-Keys */
+const K=[
+{id:'hyp',n:'Bluthochdruck',sys:'Herz & Kreislauf',ev:1,kurz:'Chronischer Stress ist mit höherem Bluthochdruck-Risiko verbunden. Ganzheitlich gedeutet als „äußerer und innerer Druck“.',
+ w:[['Eine Meta-Analyse fand bei chronischem psychosozialem Stress ein etwa 2,4-fach erhöhtes Risiko für Bluthochdruck (OR 2,40). Die Autoren nennen die Belege begrenzt, weil die Studien Stress sehr unterschiedlich gemessen haben.',['liu']],
+    ['Die „essenzielle Hypertonie“ gehörte zu den sieben klassischen psychosomatischen Krankheiten von Franz Alexander (1950). Seine Annahme fester Persönlichkeitskonflikte gilt heute als überholt.',['holy']]],
+ d:[['Dahlke behandelt Bluthochdruck in „Herz(ens)probleme“ unter den Kapitelüberschriften „Äußerer und innerer Druck“ und „Die Erlösung des Drucks – Chance für den Entwicklungsweg“. Der Text der Leseprobe enthält nur die Überschriften.',['herz']]]},
+{id:'khk',n:'Herzinfarkt & koronare Herzkrankheit',sys:'Herz & Kreislauf',ev:1,kurz:'Dauerstress und Depression erhöhen das Herzinfarktrisiko nachweisbar. Volkstümlich und bei Dahlke: Herzprobleme als „Herzensprobleme“.',
+ w:[['INTERHEART (über 11.000 Herzinfarkt-Patienten, 52 Länder): Dauerstress bei der Arbeit (OR 2,14), zu Hause (OR 2,12), allgemein (OR 2,17), schwerer finanzieller Stress (OR 1,33) und Depression (OR 1,55) waren mit höherem Herzinfarktrisiko verbunden.',['inter','interpm']],
+    ['Die American Heart Association empfahl 2014, Depression als Risikofaktor für eine schlechtere Prognose nach akutem Koronarsyndrom einzustufen.',['lich']],
+    ['Übersichtsarbeit zu den Wirkwegen von Stress auf Herz und Gefäße.',['steptoe']]],
+ d:[['Dahlke: „Herzprobleme sind im Volksmund immer auch Herzensprobleme.“ Das Kapitel zum Infarkt heißt „Herzinfarkt – das brechende Herz“.',['herz']],
+    ['Zur Angina Pectoris schreibt Dahlke, die „Enge der Brust“ sei „zum Symbol einer beklemmenden Situation geworden“.',['herz']]],
+ t:[['Das Herz ist in der Fünf-Elemente-Lehre der Freude zugeordnet.',['tcm']]]},
+{id:'tako',n:'Broken-Heart-Syndrom (Takotsubo)',sys:'Herz & Kreislauf',ev:1,kurz:'Eine akute Herzschwäche, die oft nach starken Gefühlen oder körperlichem Stress auftritt. Das deutlichste Beispiel für „gebrochenes Herz“ im wörtlichen Sinn.',
+ w:[['Im internationalen Register mit 1.750 Patienten waren 89,8 % Frauen. Auslöser waren bei 27,7 % emotional, bei 36,0 % körperlich, bei 7,8 % beides, bei 28,5 % war kein Auslöser erkennbar.',['templin']],
+    ['46,8 % hatten eine neurologische oder psychiatrische Erkrankung, deutlich mehr als Patienten mit akutem Koronarsyndrom in der Vergleichsgruppe.',['templin']]]},
+{id:'ulcus',n:'Magengeschwür',sys:'Verdauung',ev:3,kurz:'Lange als Stresskrankheit gedeutet. Heute ist ein Bakterium als Hauptursache belegt.',
+ w:[['Als Helicobacter pylori 1982 entdeckt wurde, galten Stress und Lebensstil als Hauptursachen des Magengeschwürs. Heute verursacht das Bakterium über 90 % der Zwölffingerdarm- und bis zu 80 % der Magengeschwüre (Nobelpreis 2005).',['nobel']],
+    ['Das Ulcus pepticum war eine der „Holy Seven“ der klassischen Psychosomatik. Diese Annahme gilt als überholt.',['holy']]],
+ d:[['In der Leseprobe von „Krankheit als Symbol“ wird das Magengeschwür nur als Beispiel für die Symbolik der Form („Krater“) erwähnt, ohne ausgeführte Deutung.',['kas']]]},
+{id:'rds',n:'Reizdarmsyndrom',sys:'Verdauung',ev:1,kurz:'Die deutsche S3-Leitlinie beschreibt Psyche und Darm-Hirn-Achse als beteiligt. Stress allein verursacht es aber nicht.',
+ w:[['Laut S3-Leitlinie können akute und chronische psychische Faktoren an Entstehung und Aufrechterhaltung beteiligt sein. Stress allein verursacht kein Reizdarmsyndrom, kann aber die Darmfunktion beeinflussen.',['rds']],
+    ['Das Reizdarmsyndrom kann mit Veränderungen auf allen Ebenen der Darm-Hirn-Achse verbunden sein. Psychotherapie soll bei passender Indikation Teil der Behandlung sein (Empfehlungsgrad A).',['rds']]]},
+{id:'ced',n:'Colitis ulcerosa & Morbus Crohn',sys:'Verdauung',ev:2,kurz:'Stress gilt als Auslöser für Schübe. Für die Entstehung ist er einer von vielen Faktoren.',
+ w:[['Eine Übersichtsarbeit beschreibt Stress als wichtigen Auslöser akuter Schübe, unter anderem über eine durchlässigere Darmwand. Für die Entstehung nennt sie Stress neben Genetik, Mikrobiom und Ernährung; die Mechanismen sind unklar.',['ced']],
+    ['Colitis ulcerosa gehörte zu den „Holy Seven“ der klassischen Psychosomatik.',['holy']]]},
+{id:'obst',n:'Verstopfung & Durchfall',sys:'Verdauung',ev:4,kurz:'Ganzheitliche Deutungen sehen dahinter Angst, Festhalten oder Mangeldenken.',
+ w:[],
+ d:[['Dahlke: „Menschen mit Verstopfung und jene mit Durchfall teilen ihre Angst in Bezug auf Materie.“',['kas2']],
+    ['Louise Hay bringt Verstopfung mit einem Glauben an Begrenzung und Mangel und mit Schwierigkeiten beim Loslassen in Verbindung.',['hay']]]},
+{id:'asth',n:'Asthma',sys:'Atmung',ev:1,kurz:'Stress verstärkt Asthmaanfälle über das Immunsystem. Klassisch psychosomatisch gedeutet, in der TCM mit Trauer verbunden.',
+ w:[['Bei Kindern mit Asthma verdoppelte ein akutes belastendes Ereignis etwa das Anfallsrisiko; mit zusätzlichem Dauerstress war es etwa dreifach. Stress verstärkt die Entzündung durch andere Auslöser wie Allergene oder Infekte, er löst Asthma nicht allein aus.',['asthma']],
+    ['Asthma bronchiale gehörte zu den „Holy Seven“ von Franz Alexander.',['holy']]],
+ d:[['Ruediger Dahlke promovierte 1978 über die Psychosomatik des kindlichen Asthma bronchiale.',['dahwp']]],
+ t:[['Die Lunge ist in der Fünf-Elemente-Lehre der Trauer zugeordnet.',['tcm']]]},
+{id:'nd',n:'Neurodermitis',sys:'Haut',ev:1,kurz:'Stress ist ein gut beschriebener Auslöser und Verstärker von Schüben.',
+ w:[['Eine Übersichtsarbeit nennt Stress „einen gut belegten Auslöser und Verstärker“ der Neurodermitis, über Immunsystem, Nervenbotenstoffe und eine geschwächte Hautbarriere. Vieles stammt aus kleinen Studien und Tiermodellen.',['ad']],
+    ['Neurodermitis gehörte zu den „Holy Seven“.',['holy']]]},
+{id:'pso',n:'Schuppenflechte',sys:'Haut',ev:3,kurz:'Viele Betroffene erleben Stress als Auslöser. Kontrollierte Studien bestätigen das kaum.',
+ w:[['Meta-Analyse aus 39 Studien: 46 % der Patienten halten ihre Schuppenflechte für stressabhängig, 54 % erinnern Stress vor Schüben. Die Autoren fanden aber keinen überzeugenden Beleg, dass vorheriger Stress stark mit Ausbruch oder Schüben zusammenhängt, weil die Studien meist rückblickend sind.',['pso']]]},
+{id:'akne',n:'Akne',sys:'Haut',ev:4,kurz:'Louise Hay deutet Akne als fehlende Selbstannahme.',
+ w:[],
+ d:[['Louise Hay verbindet Akne mit „not accepting the self. Dislike of the self“ (sich selbst nicht annehmen, sich nicht mögen).',['haywp','hay']]]},
+{id:'ruecken',n:'Rückenschmerzen',sys:'Bewegung & Schmerz',ev:1,kurz:'Die Nationale Versorgungsleitlinie nennt seelische Faktoren als Risiko, dass Rückenschmerzen chronisch werden.',
+ w:[['Die NVL Kreuzschmerz nennt Niedergeschlagenheit, Stress, Hoffnungslosigkeit, Angst, die Bewertung der Schmerzen als bedrohlich und falsches Schon- und Vermeidungsverhalten als Faktoren, die Rückenschmerzen dauerhaft machen können. Dazu kommen berufliche und private Belastungen.',['nvl']]]},
+{id:'nacken',n:'Nackenprobleme',sys:'Bewegung & Schmerz',ev:4,kurz:'Louise Hay deutet den Nacken als Sinnbild für Flexibilität.',
+ w:[],
+ d:[['Louise Hay beschreibt den Nacken als Ausdruck dafür, ob man in Fragen flexibel ist.',['hay']]]},
+{id:'rheuma',n:'Rheumatoide Arthritis',sys:'Immunsystem',ev:2,kurz:'Klassisch psychosomatisch gedeutet. Heute gilt sie als Autoimmunerkrankung, für die Stress ein Risikofaktor unter vielen ist.',
+ w:[['Rheumatoide Arthritis gehörte zu den „Holy Seven“; die Annahme spezifischer Seelenkonflikte gilt als überholt.',['holy']],
+    ['Menschen mit einer stressbedingten psychischen Erkrankung (z. B. PTBS) erkrankten in einer schwedischen Registerstudie häufiger an Autoimmunerkrankungen (siehe „Autoimmunerkrankungen“).',['song']]],
+ d:[['Louise Hay: Kritik, die man lange genug pflegt, führe oft zu Krankheiten wie Arthritis.',['hay']]]},
+{id:'migr',n:'Migräne & Kopfschmerz',sys:'Nerven & Sinne',ev:1,kurz:'Stress ist der am häufigsten genannte Migräne-Auslöser.',
+ w:[['Stress ist laut einer Übersichtsarbeit vermutlich der am häufigsten selbst berichtete Migräne-Auslöser. In einer Studie mit über 1.200 Patienten war Stress mit 80 % der am häufigsten genannte Auslöser. Ob Stress Migräne ursächlich auslöst, ist noch nicht abschließend geklärt.',['mig']]]},
+{id:'tinn',n:'Tinnitus',sys:'Nerven & Sinne',ev:2,kurz:'Je belastender der Tinnitus erlebt wird, desto stärker sind oft depressive Beschwerden.',
+ w:[['Systematische Übersicht aus 33 Studien: Stärkere Tinnitus-Belastung ging mit stärkeren depressiven Symptomen einher. Fast alle Studien waren Querschnittsstudien mit hohem Verzerrungsrisiko; die Richtung des Zusammenhangs ist offen.',['tinn']]]},
+{id:'fibro',n:'Fibromyalgie',sys:'Bewegung & Schmerz',ev:1,kurz:'Belastende Lebensereignisse, vor allem Gewalterfahrungen, kommen bei Fibromyalgie deutlich häufiger vor.',
+ w:[['Meta-Analyse aus 19 Studien: Körperliche Misshandlung (OR 3,23), Missbrauch insgesamt (OR 3,06), sexueller Missbrauch (OR 2,65), medizinische Traumata (OR 1,80) und emotionaler Missbrauch (OR 1,52) waren mit Fibromyalgie verbunden. Die Autoren sehen Stress als einen von vielen Risikofaktoren.',['fibro']]]},
+{id:'dep',n:'Depression',sys:'Psyche & Gehirn',ev:1,kurz:'Depression hängt messbar mit Entzündungswerten zusammen und wirkt auf viele Körperkrankheiten zurück.',
+ w:[['Meta-Analysen zeigen bei Depression im Mittel erhöhte Entzündungsbotenstoffe, vor allem IL-6 und TNF-α.',['dowl','hann']],
+    ['Religiosität und Spiritualität gehen in vielen Studien mit weniger Depression einher (61 % von 444 Studien), meist aber in Querschnittsstudien mit kleinen Effekten.',['koenig']]],
+ d:[['Dahlke beschreibt Depression in „Krankheit als Symbol“ als häufig aus Kränkungen oder langer Arbeitslosigkeit entstehend.',['kas']]],
+ t:[['Ye et al. beschreiben Depression aus TCM-Sicht als Störung im Gleichgewicht der Emotionen und Organe.',['tcm']]]},
+{id:'diab',n:'Diabetes Typ 2',sys:'Stoffwechsel & Hormone',ev:1,kurz:'Depression erhöht das Risiko, später Diabetes Typ 2 zu bekommen.',
+ w:[['Meta-Analyse: Depression erhöhte das Risiko für Diabetes Typ 2 um etwa 60 % (RR 1,60). Umgekehrt erhöhte Diabetes das Depressionsrisiko nur leicht (RR 1,15).',['mezuk']],
+    ['Die ACE-Studie fand mehr Diabetes bei Erwachsenen mit belastenden Kindheitserfahrungen.',['ace']]]},
+{id:'schild',n:'Schilddrüse (Basedow, Hashimoto)',sys:'Stoffwechsel & Hormone',ev:2,kurz:'Belastende Ereignisse gehen dem Morbus Basedow oft voraus. Dahlke deutet Hashimoto als Autoaggression.',
+ w:[['Meta-Analyse aus 9 Fall-Kontroll-Studien: Patienten mit neu diagnostiziertem Morbus Basedow hatten mehr belastende Lebensereignisse als Gesunde. Die Studien unterscheiden sich sehr stark; die Autoren sehen Stress als einen Umweltauslöser.',['graves']],
+    ['Die Hyperthyreose gehörte zu den „Holy Seven“.',['holy']]],
+ d:[['Dahlke beschreibt die Hashimoto-Thyreoiditis als autoaggressives Geschehen, bei dem sich die Schilddrüse „selbst zerstört“, und die Schilddrüse als Organ der Entwicklung und des Lebenstempos.',['kas','kas2']]]},
+{id:'auto',n:'Autoimmunerkrankungen allgemein',sys:'Immunsystem',ev:1,kurz:'Nach stressbedingten psychischen Erkrankungen treten Autoimmunerkrankungen häufiger auf.',
+ w:[['Schwedische Registerstudie mit 106.464 Betroffenen: Nach einer stressbedingten Erkrankung war das Risiko für Autoimmunerkrankungen um etwa ein Drittel erhöht (HR 1,36), bei PTBS um 46 %. Es ist ein beobachteter Zusammenhang, kein Beweis für Ursache.',['song']]],
+ d:[['Dahlke deutet Autoaggression als „in den Körper gesunkenen Bürgerkrieg“, bei dem das Immunsystem sich selbst angreift.',['kas']]]},
+{id:'ms',n:'Multiple Sklerose',sys:'Nerven & Sinne',ev:1,kurz:'Nach belastenden Lebensereignissen kommt es etwas häufiger zu Schüben.',
+ w:[['Meta-Analyse aus 14 Studien: Belastende Lebensereignisse waren durchgängig mit späteren Schüben verbunden (Effektstärke d = 0,53). Die Autoren betonen ausdrücklich, dass man daraus nicht ableiten darf, Patienten seien für ihre Schübe verantwortlich.',['mohr']]],
+ d:[['Gabor Maté nennt MS in „When the Body Says No“ als Beispiel dafür, wie unterdrückter Stress zu Krankheit beitragen soll.',['mate']]]},
+{id:'krebs',n:'Krebs',sys:'Krebs',ev:3,kurz:'Eine „Krebspersönlichkeit“ gibt es nach großen Studien nicht. Für Stress gibt es schwache, durch Veröffentlichungsverzerrung unsichere Hinweise.',
+ w:[['Große Auswertung von sechs Kohorten (42.843 Personen): Keine der fünf großen Persönlichkeitseigenschaften hing mit Krebsrisiko oder Krebstod zusammen.',['jokela']],
+    ['Japanische Kohortenstudie: Persönlichkeit sagte das Überleben bei Krebs nicht voraus. Die Autoren raten, Patienten nicht unter Druck zu setzen, eine bestimmte Persönlichkeit anzunehmen.',['nakaya']],
+    ['Eine Meta-Analyse fand Zusammenhänge zwischen stressbezogenen Faktoren und Krebshäufigkeit und -überleben, weist aber auf Veröffentlichungsverzerrung hin und rät zu vorsichtiger Deutung. Belastende Lebensereignisse hingen nicht mit häufigerem Krebs zusammen.',['chida']]],
+ d:[['Louise Hay: Lange gehegter Groll zehre am Selbst und könne zu Tumoren und Krebs führen.',['hay']],
+    ['Dahlke: „Das Aggressionsprinzip ist hier in der brutalen, infiltrierenden Art des Wachstums erkennbar.“ Brustkrebs verbindet er mit den Themen Nähren und Beziehung.',['kas2']],
+    ['Hamers „Germanische Neue Medizin“ behauptet, jeder Krebs entstehe durch einen Schockkonflikt und heile nach dessen Lösung. Das ist widerlegt und hat zu Todesfällen geführt (siehe „Kritik & Warnungen“).',['hamer','aok']]]},
+{id:'erk',n:'Erkältung & Infektanfälligkeit',sys:'Immunsystem',ev:1,kurz:'Wer gestresst ist, erkrankt nach Kontakt mit Erkältungsviren häufiger. Ganzheitlich wird Entzündung als „Krieg im Körper“ gedeutet.',
+ w:[['Klassische Studie mit gezielter Virusgabe an Freiwillige: Mehr psychischer Stress ging mit mehr Atemwegsinfekten und Erkältungen einher.',['cohen']],
+    ['Bei gesunden Erwachsenen, die Erkältungsviren ausgesetzt wurden, sagte Stress mehr Infektionen und Krankheit voraus, vor allem über den Entzündungsbotenstoff IL-6.',['asthma']]],
+ d:[['Dahlke: Entzündung symbolisiere „eine Art in den Körper gesunkener Krieg“; erlöst wären Mut und Entscheidungsfähigkeit.',['kas','kas2']],
+    ['Louise Hay: Wut verwandle sich in Dinge, die im Körper „kochen, brennen und infizieren“.',['hay']]]},
+{id:'wund',n:'Wundheilung',sys:'Immunsystem',ev:1,kurz:'Unter Dauerstress heilen Wunden langsamer.',
+ w:[['Bei pflegenden Angehörigen unter Dauerstress heilten kleine standardisierte Hautwunden deutlich langsamer als bei Vergleichspersonen.',['kg']]]},
+{id:'herpes',n:'Lippenherpes',sys:'Immunsystem',ev:2,kurz:'Stress gilt als Auslöser für Rückfälle, die Belege stammen aber vor allem aus Tierversuchen.',
+ w:[['Eine Übersichtsarbeit beschreibt, wie Stresshormone schlafende Herpesviren wieder aktivieren können. Die Belege stammen überwiegend aus Tier- und Zellmodellen.',['hsv']]]},
+{id:'niere',n:'Nierenprobleme',sys:'Niere & Blase',ev:4,kurz:'Dahlke deutet Nierenprobleme als Ausdruck von Beziehungsproblemen. In der TCM steht die Niere für Angst.',
+ w:[],
+ d:[['Dahlke: „Im Beziehungsalltag entstehen aber meist die Probleme, die sich schließlich an den Nieren verkörpern.“',['kas2']]],
+ t:[['Die Niere ist in der Fünf-Elemente-Lehre der Angst zugeordnet.',['tcm']]]},
+{id:'leber',n:'Leber',sys:'Verdauung',ev:4,kurz:'In der TCM ist die Leber der Wut zugeordnet.',
+ w:[],
+ t:[['Die Leber ist in der Fünf-Elemente-Lehre der Wut zugeordnet.',['tcm']]]},
+{id:'buckel',n:'Rundrücken (Buckel)',sys:'Bewegung & Schmerz',ev:4,kurz:'Dahlke deutet den Buckel als Thema von Aufrichtigkeit und Demut.',
+ w:[],
+ d:[['Dahlke verbindet den Buckel mit (Un-)Aufrichtigkeit und Demütigung, im „erlösten“ Sinn mit Demut: „Der Buckel verkörpert diese Themen, und die Umgangssprache greift sie ohne Umschweife auf.“',['kas']]]}
+];
+
+const A=[
+{n:'Psychosomatische Medizin',typ:'w',meta:'Franz Alexander (1950), Thure von Uexküll, heute eigenes Facharztgebiet',
+ txt:'Untersucht, wie seelische Faktoren Körperkrankheiten mitbeeinflussen. Alexander nahm für sieben Krankheiten feste Seelenkonflikte an („Holy Seven“); das gilt heute als überholt. Von Uexküll veröffentlichte 1979 das Lehrbuch „Psychosomatische Medizin“ und wirkte an der Approbationsordnung von 1970 mit, die die „Psych“-Fächer in die Ärzteausbildung brachte.',q:['holy','uex']},
+{n:'Bio-psycho-soziales Modell',typ:'w',meta:'George L. Engel, Science 1977',
+ txt:'Krankheit entsteht im Zusammenspiel von Körper, Psyche und sozialem Umfeld. Die S3-Leitlinie Reizdarm verwendet dieses Modell ausdrücklich.',q:['engel','rds']},
+{n:'Psychoneuroimmunologie',typ:'w',meta:'Forschungsfeld seit den 1980ern, z. B. Cohen, Kiecolt-Glaser',
+ txt:'Misst, wie Stress über Hormone und Nerven das Immunsystem verändert: mehr Infekte, langsamere Wundheilung, mehr Entzündung.',q:['cohen','kg','asthma']},
+{n:'Louise Hay: Heile deinen Körper',typ:'d',meta:'„Heal Your Body“ 1976, „You Can Heal Your Life“ 1984; 1926–2017',
+ txt:'Alphabetische Liste von Beschwerden mit „wahrscheinlicher Ursache“ (Denkmuster wie mangelnde Selbstliebe, Angst, Schuld) und einer heilenden Affirmation. Die Liste ist nicht wissenschaftlich geprüft; Kritiker werfen ihr vor, sie habe Menschen mit AIDS von Medizin abgehalten. Ihre angebliche Selbstheilung von Krebs konnte sie nach eigener Aussage nicht belegen, weil die Ärzte, die sie hätten bestätigen können, gestorben seien.',q:['hay','haywp']},
+{n:'Dethlefsen & Dahlke: Krankheit als Weg',typ:'d',meta:'Thorwald Dethlefsen, Ruediger Dahlke (Arzt, *1951)',
+ txt:'Symptome seien „wertvolle Botschaften aus dem seelischen Bereich“ und „körperliche Ausdrucksformen psychischer Konflikte“. Grundsatz: „Krankheit ist Polarität, Heilung ist Überwindung von Polarität.“ Dahlke führt das in „Krankheit als Symbol“ als alphabetisches Symptomregister mit Deutung und Hinweisen zur „Einlösung“ fort. Wissenschaftlich nicht belegt.',q:['kaw','kas','dahwp']},
+{n:'Lise Bourbeau: Dein Körper sagt: Liebe dich!',typ:'d',meta:'Original „Écoute ton corps“, Kanada, ab 1987',
+ txt:'Metaphysische Bedeutung von Gesundheitsproblemen von A bis Z. Der Körper gilt als „Spiegelbild“ des Innenlebens; als Lösungsweg beschreibt sie Vergebung in sieben Schritten. Die frei zugängliche Leseprobe enthält nur Einleitung und Stichwortliste.',q:['bour']},
+{n:'Gabor Maté: When the Body Says No',typ:'d',meta:'Arzt und Autor, Kanada',
+ txt:'These: Unterdrückter Stress und verborgene Traumata tragen zu chronischen Krankheiten bei, etwa Arthritis, Krebs, Diabetes, Herzkrankheit, Reizdarm und MS. Das Buch arbeitet mit vielen Fallgeschichten, unter anderem zu ALS, Alzheimer, Brust- und Eierstockkrebs.',q:['mate']},
+{n:'Traditionelle Chinesische Medizin',typ:'t',meta:'Fünf-Elemente-Lehre',
+ txt:'Ordnet jedem Organ eine Emotion zu (siehe Tabelle unten). Emotionen können sich nach diesem Modell gegenseitig ausgleichen. Ein traditionelles Modell, das heute in Forschungsarbeiten mit westlicher Psychologie verglichen wird.',q:['tcm']},
+{n:'Religion, Spiritualität und Gesundheit',typ:'w',meta:'Harold G. Koenig, Duke University',
+ txt:'Viele Studien finden bei religiösen oder spirituellen Menschen weniger Depression, Suizid und Sucht und teils längeres Leben. Die meisten Studien sind Querschnittsstudien, die Effekte oft klein; Spiritualität kann auch schaden, etwa durch Schuldgefühle oder aufgeschobene Behandlung. Über die Wahrheit spiritueller Annahmen sagt die Forschung nichts.',q:['koenig']},
+{n:'Germanische Neue Medizin (Hamer)',typ:'k',meta:'Ryke Geerd Hamer, 1935–2017; Approbation 1986 entzogen',
+ txt:'Behauptet, jede Krankheit entstehe durch einen Schockkonflikt („DHS“) und Krebs sei ein sinnvolles Heilprogramm. Lehnt Chemotherapie und Bestrahlung ab. Widerlegt und gefährlich, siehe „Kritik & Warnungen“.',q:['hamer','aok']}
+];
+
+const F=[
+{n:'Stress und Herz',txt:'Dauerstress bei Arbeit oder zu Hause war in INTERHEART mit etwa doppeltem Herzinfarktrisiko verbunden. Beim Broken-Heart-Syndrom lösen starke Gefühle eine akute Herzschwäche aus.',q:['inter','templin','steptoe']},
+{n:'Stress und Immunsystem',txt:'Stress macht anfälliger für Erkältungen, verlangsamt die Wundheilung und verstärkt Entzündungen bei Asthma und Neurodermitis.',q:['cohen','kg','asthma','ad']},
+{n:'Belastende Kindheit (ACE-Studie)',txt:'Wer in der Kindheit Missbrauch, Gewalt oder schwere Belastungen in der Familie erlebte, hatte als Erwachsener häufiger Herzkrankheit, Krebs, Schlaganfall, Diabetes, chronische Lungen- und Lebererkrankungen. Je mehr Belastungen, desto häufiger die Krankheiten. Betroffene hatten auch häufiger Risikoverhalten wie Rauchen, Alkohol oder Übergewicht.',q:['ace','acepm']},
+{n:'Trauma und Autoimmunität',txt:'Nach PTBS und anderen stressbedingten Erkrankungen treten Autoimmunerkrankungen häufiger auf.',q:['song']},
+{n:'Depression und Körper',txt:'Depression geht mit erhöhten Entzündungswerten einher, erhöht das Risiko für Diabetes Typ 2 und verschlechtert die Prognose nach Herzinfarkt.',q:['dowl','mezuk','lich']},
+{n:'Erwartung: Placebo und Nocebo',txt:'Erwartung und Lernen verändern Beschwerden messbar, etwa über das Belohnungssystem (Dopamin) und körpereigene Schmerzhemmung. Placebos wirkten in Studien teils sogar, wenn Patienten wussten, dass sie ein Scheinmedikament bekommen.',q:['placebo']},
+{n:'Spiritualität',txt:'Religiöse und spirituelle Praxis geht in vielen Studien mit besserer seelischer Gesundheit und teils längerem Leben einher; die Ursache-Wirkung-Richtung ist oft unklar.',q:['koenig']}
+];
+
+const KR=[
+{n:'Schuldzuweisung an Kranke',txt:'Susan Sontag zeigte 1978, dass seelische Deutungen von Krebs („Krebspersönlichkeit“, unterdrückte Gefühle) die Krankheit zu einem Urteil über den Charakter machen und Kranke belasten. Auch die MS-Forscher um Mohr betonen, aus ihren Daten folge nicht, dass Patienten für Schübe verantwortlich seien.',q:['sontag','mohr']},
+{n:'„Krebspersönlichkeit“ nicht belegt',txt:'Große Kohortenstudien finden keinen Zusammenhang zwischen Persönlichkeit und Krebsrisiko, Krebstod oder Überleben.',q:['jokela','nakaya']},
+{n:'Frühere „Seelenkrankheiten“ hatten körperliche Ursachen',txt:'Das Magengeschwür galt als Stresskrankheit, bis Helicobacter pylori als Hauptursache gefunden wurde. Die „Holy Seven“ der klassischen Psychosomatik gelten als überholt.',q:['nobel','holy']},
+{n:'Germanische Neue Medizin: lebensgefährlich',txt:'Hamer wurde in Deutschland und Frankreich mehrfach verurteilt. Behörden untersuchten bis 1995 über 80 Todesfälle. Im Fall Olivia Pilhar (1995) lehnten die Eltern auf Hamers Rat die Behandlung eines Nierentumors ab; das Kind überlebte erst nach gerichtlich durchgesetzter Therapie. Die Deutsche Krebsgesellschaft stuft die Lehre als „gefährlich und unethisch“ ein.',q:['hamer','aok']},
+{n:'Alternativ statt zusätzlich ist gefährlich',txt:'Laut AOK-Magazin hatten Krebspatienten, die nur Alternativmedizin nutzten, in einer US-Studie von 2018 ein etwa 2,5-fach höheres Sterberisiko. Seelische und spirituelle Arbeit kann eine Behandlung ergänzen, aber nicht ersetzen.',q:['aok']},
+{n:'Kritik an Louise Hay und Dahlke',txt:'Kritiker warfen Hay vor, Menschen mit AIDS von Medizin abgehalten und an ihrer Verzweiflung verdient zu haben. Dahlkes Ansatz wird als Alternativmedizin gegen die evidenzbasierte Medizin kritisiert.',q:['haywp','dahwp']}
+];
+
+const TCM=[['Herz','Freude','Angst'],['Lunge','Trauer','Freude'],['Leber','Wut','Trauer'],['Milz','Sehnsucht („missing“)','Wut'],['Niere','Angst','Sehnsucht']];
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=i=>document.getElementById(i);
+const SYS=[...new Set(K.map(k=>k.sys))].sort();
+let fSys=new Set(),fEv=new Set();
+try{const st=JSON.parse(localStorage.getItem('ks-f')||'{}');(st.s||[]).forEach(x=>fSys.add(x));(st.e||[]).forEach(x=>fEv.add(+x))}catch(e){}
+const save=()=>{try{localStorage.setItem('ks-f',JSON.stringify({s:[...fSys],e:[...fEv]}))}catch(e){}};
+
+$('kpi').innerHTML=[[K.length,'Krankheitsbilder'],[K.filter(k=>k.ev===1).length,'mit gut belegtem seelischem Zusammenhang'],[A.length,'Ansätze und Autoren'],[Object.keys(S).length,'verlinkte Quellen']].map(([b,t])=>`<div><b>${b}</b>${t}</div>`).join('');
+
+function chips(){
+ $('fsys').innerHTML=SYS.map(s=>`<button class="chip${fSys.has(s)?' on':''}" data-s="${esc(s)}">${esc(s)}</button>`).join('');
+ $('fev').innerHTML=[1,2,3,4].map(e=>`<button class="chip${fEv.has(e)?' on':''}" data-e="${e}"><span class="dot d${e}"></span>${EV[e][0]}</button>`).join('');
+}
+function list(){
+ const q=$('q').value.trim().toLowerCase();
+ const r=K.filter(k=>(!fSys.size||fSys.has(k.sys))&&(!fEv.size||fEv.has(k.ev))&&(!q||JSON.stringify(k).toLowerCase().includes(q)||[...(k.w||[]),...(k.d||[]),...(k.t||[])].some(x=>x[1].some(s=>S[s].t.toLowerCase().includes(q)))));
+ $('cnt').textContent=r.length+' von '+K.length+' Krankheitsbildern';
+ $('grid').innerHTML=r.map(k=>{
+  const tg=[(k.w||[]).length?'Studien':'',(k.d||[]).length?'Deutungen':'',(k.t||[]).length?'TCM':''].filter(Boolean);
+  return `<button class="c" data-id="${k.id}"><small>${esc(k.sys)}</small><h3>${esc(k.n)}</h3><span class="ev"><span class="dot d${k.ev}"></span>${EV[k.ev][0]}</span><p>${esc(k.kurz)}</p><span class="tags">${tg.map(t=>`<span class="tag">${t}</span>`).join('')}</span></button>`}).join('')||'<p>Keine Treffer.</p>';
+}
+function block(arr,cls,lab,head,empty){
+ if(!arr||!arr.length)return empty?`<div class="sec"><h4><span class="lbl ${cls}">${lab}</span>${head}</h4><p class="src">${empty}</p></div>`:'';
+ return `<div class="sec"><h4><span class="lbl ${cls}">${lab}</span>${head}</h4>${arr.map(([t,q])=>`<div class="it"><p>${esc(t)}</p>${Q(q)}</div>`).join('')}</div>`;
+}
+function open(id){
+ const k=K.find(x=>x.id===id);if(!k)return;
+ $('dlg').innerHTML=`<div class="dh"><small>${esc(k.sys)} · <span class="dot d${k.ev}"></span>${EV[k.ev][0]}</small><h2>${esc(k.n)}</h2><button class="x" id="xz" aria-label="Schließen">×</button></div><div class="db"><p>${esc(k.kurz)}</p>
+ ${block(k.w,'l-w','Forschung','Was Studien und Leitlinien zeigen','Zu diesem Stichwort wurde keine Studie recherchiert. Das heißt nicht, dass es keine gibt.')}
+ ${block(k.d,'l-d','Deutung','Ganzheitliche und spirituelle Deutungen (nicht wissenschaftlich belegt)',(k.w||[]).length?'In den frei zugänglichen Quellen wurde dazu keine überprüfbare Deutung gefunden.':'')}
+ ${block(k.t,'l-t','TCM','Traditionelle Chinesische Medizin')}
+ <div class="sec src">Belegstufe „${EV[k.ev][0]}“: ${EV[k.ev][1]}</div></div>`;
+ $('dlg').showModal();$('xz').addEventListener('click',()=>$('dlg').close());
+}
+const card=(o,lab)=>`<div class="box"><span class="lbl ${{w:'l-w',d:'l-d',t:'l-t',k:'l-k'}[o.typ||'w']}">${lab||{w:'Wissenschaft',d:'Deutung',t:'Tradition',k:'Warnung'}[o.typ||'w']}</span><h3>${esc(o.n)}</h3>${o.meta?`<div class="meta">${esc(o.meta)}</div>`:''}<p>${esc(o.txt)}</p>${Q(o.q)}</div>`;
+$('ansList').innerHTML=A.map(o=>card(o)).join('');
+$('forList').innerHTML=F.map(o=>card(o,'Belegt')).join('');
+$('kriList').innerHTML=KR.map(o=>card({...o,typ:'k'},'Kritik')).join('');
+$('tcm').innerHTML=TCM.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('');
+$('scale').innerHTML=[1,2,3,4].map(e=>`<div><span class="dot d${e}" style="margin-top:6px"></span><span><b>${EV[e][0]}:</b> ${EV[e][1]}</span></div>`).join('');
+$('qList').innerHTML=Object.keys(S).map(k=>`<li>${L(k)}</li>`).join('');
+
+$('fsys').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;const s=b.dataset.s;fSys.has(s)?fSys.delete(s):fSys.add(s);save();chips();list()});
+$('fev').addEventListener('click',e=>{const b=e.target.closest('[data-e]');if(!b)return;const v=+b.dataset.e;fEv.has(v)?fEv.delete(v):fEv.add(v);save();chips();list()});
+$('q').addEventListener('input',list);
+$('reset').addEventListener('click',()=>{fSys.clear();fEv.clear();$('q').value='';save();chips();list()});
+$('grid').addEventListener('click',e=>{const c=e.target.closest('.c');if(c)open(c.dataset.id)});
+$('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
+const show=p=>{document.querySelectorAll('.pane').forEach(x=>x.classList.toggle('on',x.id===p));document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.p===p))};
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;show(b.dataset.p);history.replaceState(null,'','#'+b.dataset.p)});
+const h=location.hash.slice(1);if(['krank','ansatz','forsch','kritik','quellen'].includes(h))show(h);
+addEventListener('claude:export',e=>e.detail.setRows('#grid',K.map(k=>({Krankheit:k.n,System:k.sys,Belegstufe:EV[k.ev][0],Kurz:k.kurz,Forschung:(k.w||[]).map(x=>x[0]+' ['+x[1].map(s=>S[s].u).join(', ')+']').join(' | '),Deutungen:(k.d||[]).map(x=>x[0]+' ['+x[1].map(s=>S[s].u).join(', ')+']').join(' | '),TCM:(k.t||[]).map(x=>x[0]).join(' | ')}))));
+chips();list();
+}
+</script>
+</body></html>
